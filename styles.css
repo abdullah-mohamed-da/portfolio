@@ -57,7 +57,7 @@ body::before{
   z-index:0;
   pointer-events:none;
   background:
-    url("contour.svg") center top / 1400px 1050px repeat-y,
+    url("contour.svg?v=5171ded") center top / 1400px 1050px repeat-y,
     radial-gradient(1100px 640px at 80% -12%, color-mix(in srgb, var(--acid) 5%, transparent), transparent 62%),
     radial-gradient(900px 600px at 0% 100%, color-mix(in srgb, var(--acid) 4%, transparent), transparent 65%);
   opacity:.9;
