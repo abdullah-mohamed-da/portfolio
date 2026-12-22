@@ -1,73 +1,52 @@
-# Portfolio site — Abdullah Mohamed Taha
+# abdullah-mohamed-da.github.io/portfolio
 
-A seven-page static site. No build step, no frameworks, no external fonts or
-CDN files, so it works offline and on GitHub Pages as-is.
+My portfolio, as a small static site. No build step, no framework, no
+dependencies: open `index.html` and it runs.
+
+## Pages
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Home: hero, the project carousel, about, contact, all as anchored sections |
+| `project-retail-platform.html` | The Azure retail platform, in depth |
+| `project-daily-pipeline.html` | The scheduled daily pipeline |
+| `project-student-performance.html` | The student performance training project |
+| `about.html` | The longer story, skills, education, languages |
+| `contact.html` | Email, phone, LinkedIn, GitHub |
+
+The home page is one page with four anchored sections: `#top` (hero),
+`#projects`, `#about`, `#contact`. The nav links scroll to them. Each project
+card opens its own detail page.
 
 ## Files
 
-Upload **all of these to the same folder** (the root of the repository). The
-names matter: the pages link to each other by file name, and `index.html`
-loads `avatar.jpg` and `styles.css` from the same folder.
+- `styles.css` - one stylesheet for every page
+- `avatar.jpg` - the portrait on the home page
+- `contour.svg` - the background contour texture
 
-```
-index.html                        home
-about.html                        about, skills, education, languages
-projects.html                     the three project cards
-project-retail-platform.html      Retail Data Platform (team project, DEPI)
-project-daily-pipeline.html       Daily Weather Data Pipeline (solo)
-project-student-performance.html  AI-Based Student Performance Prediction
-contact.html                      email, phone, LinkedIn, GitHub
-styles.css                        one shared stylesheet for every page
-avatar.jpg                        the portrait
-```
+## Editing
 
-`index.html` must keep that name. It is the page GitHub Pages serves at the
-bare address.
+Every page shares the same header, navigation and footer; the current page is
+marked with `aria-current="page"`. Links are relative file names, so the site
+works from any folder, including GitHub Pages.
 
-## Publishing on GitHub Pages
+The script on the home page runs the project carousel (drag, arrows, keyboard,
+snap to the centred card) and reveals sections as they scroll into view. Other
+pages only reveal. Both do nothing when the visitor prefers reduced motion, and
+every page is fully readable with JavaScript turned off.
 
-1. On github.com, create a new **public** repository named exactly
-   `abdullah-mohamed-da.github.io`.
-   (Any other name also works; the address just gains a path — see below.)
-2. In the repository: **Add file → Upload files**, then drag in every file
-   listed above. Commit.
-3. **Settings → Pages**. Under *Branch* choose `main` and `/ (root)`. **Save**.
-4. Wait a minute or two. The site is at:
+## Accent
 
-   `https://abdullah-mohamed-da.github.io/`
+One custom property, `--acid`, drives every accent on every page: the dot, the
+handwritten lines, the buttons, the arrows, the meta lines and the highlights.
+On the home page it is an `oklch()` colour whose hue animates through the full
+circle over 16 seconds, so the accent drifts on its own. Lightness and chroma
+are fixed, which keeps every colour in the cycle the same weight and readable
+on the black. `prefers-reduced-motion` freezes it on one hue. To pin a colour,
+override `--acid` (and `--acid-hover`) on the body, as `index-blue.html`,
+`index-red.html` and `index-neutral.html` do.
 
-If the repository has a different name, the address becomes
-`https://abdullah-mohamed-da.github.io/<repository-name>/`. Nothing in the
-files needs to change for that: every link is relative.
+## Fonts
 
-A 404 straight after the first deploy is normal. Wait two more minutes and
-reload.
-
-## Editing later
-
-- **The photo.** Replace `avatar.jpg` with another file of the same name.
-  Keep it square; the stylesheet crops it to a circle and centres it.
-- **Colours and type.** All of it lives in the `:root` block at the top of
-  `styles.css`. Changing `--accent` changes the accent colour on every page.
-- **Adding a project.** Copy `project-daily-pipeline.html`, change the text,
-  then add a matching card to `projects.html`.
-
-## Where the facts come from
-
-Every number and claim on these pages is taken from his public repositories,
-not from memory:
-
-- `github.com/abdullah-mohamed-da/cloud-retail-data` — the team platform. The
-  figures 112,108 fact rows, zero orphan keys, 21 reconciliation checks,
-  R$ 13,496,408.43 revenue and R$ 2,241,259.09 freight come from its
-  dimensional model documentation, its run results and its reconciliation
-  notebook.
-- `github.com/abdullah-mohamed-da/daily-data-pipeline` — the solo pipeline. The
-  daily schedule, the 14 checks and the run count come from its workflow file,
-  its `pipeline/run.py` and its Actions history.
-- Education and languages come from his CV.
-
-Two things deliberately left off the site: there is no public repository for
-the student performance project, so that page says so instead of linking to
-nothing; and production Gold is described as Parquet with Delta Lake as a
-demonstration on an isolated path, which is what the repository says.
+Poppins and Manrope are loaded from Google Fonts. Offline they fall back to the
+system sans stack.

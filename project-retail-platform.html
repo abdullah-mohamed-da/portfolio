@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retail Data Platform — Abdullah Mohamed Taha</title>
 <meta name="description" content="The Gold layer of an Azure retail data platform: star schema, Silver to Gold PySpark build, and a 21-check reconciliation suite. 112,108 fact rows, zero orphan keys.">
+<meta name="theme-color" content="#090909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,16 +17,20 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">AT</span>
+      <span class="name">Abdullah Mohamed Taha</span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html" aria-current="page">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="btn btn--sm btn--acid nav-cta" href="index.html#contact">Let's talk</a>
   </div>
 </header>
 
@@ -29,19 +38,29 @@
 
   <div class="wrap">
     <div class="page-head">
-      <a class="backlink" href="projects.html">All projects</a>
+      <a class="backlink" href="index.html#projects">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>
+        All projects
+      </a>
       <p class="eyebrow">Team project, DEPI</p>
-      <h1>Retail Data Platform — Azure Medallion Architecture</h1>
+      <p class="script" style="font-size:clamp(24px,3.4vw,34px);margin:0 0 2px">my part was the gold layer</p>
+      <h1>Retail Data Platform — Azure Medallion Architecture<span style="color:var(--acid)">.</span></h1>
       <p class="lead">
         An end-to-end data platform on Microsoft Azure, over the Olist Brazilian
         e-commerce dataset. Six people built it. I owned the Gold layer.
       </p>
+      <dl class="facts">
+        <div class="fact"><dt>Fact rows</dt><dd>112,108</dd></div>
+        <div class="fact"><dt>Orphan keys</dt><dd>Zero</dd></div>
+        <div class="fact"><dt>Checks</dt><dd>21, all passing</dd></div>
+        <div class="fact"><dt>Revenue reconciled</dt><dd>R$&nbsp;13,496,408.43</dd></div>
+      </dl>
     </div>
   </div>
 
-  <section class="first" aria-labelledby="what-heading">
+  <section class="section" aria-labelledby="what-heading">
     <div class="wrap">
-      <h2 id="what-heading">What it is</h2>
+      <h2 id="what-heading">What it is<span class="dot">.</span></h2>
       <div class="prose">
         <p>
           Nine source CSV files land in an ADLS Gen2 data lake and move through
@@ -60,96 +79,84 @@
         </p>
       </div>
 
-      <figure class="diagram">
-        <!-- Wide layout, shown from 700px up -->
-        <svg class="diagram--wide" viewBox="0 0 764 150" role="img"
-             aria-labelledby="diag-title-wide diag-desc-wide">
-          <title id="diag-title-wide">Retail platform architecture</title>
-          <desc id="diag-desc-wide">Source files flow into ADLS Gen2, then through the Bronze, Silver and Gold medallion layers, and out to Synapse views for reporting.</desc>
+      <figure class="diagram reveal">
+        <svg class="diagram--wide" viewBox="0 0 764 158" role="img" aria-labelledby="dg1t dg1d">
+          <title id="dg1t">Retail platform architecture</title>
+          <desc id="dg1d">Source files flow into ADLS Gen2, then through the Bronze, Silver and Gold medallion layers, and out to Synapse views for reporting.</desc>
           <defs>
-            <marker id="arrow-w" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#7d7d79"/>
             </marker>
+            <filter id="gw1" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-
-          <rect class="d-band" x="252" y="32" width="384" height="100" rx="10"/>
-          <text class="d-band-label" x="252" y="24">Medallion layers</text>
-
-          <rect class="d-node" x="4" y="52" width="112" height="64" rx="9"/>
-          <text class="d-title" x="60" y="80" text-anchor="middle">Source</text>
-          <text class="d-sub" x="60" y="98" text-anchor="middle">raw files</text>
-
-          <rect class="d-node" x="132" y="52" width="112" height="64" rx="9"/>
-          <text class="d-title" x="188" y="80" text-anchor="middle">ADLS Gen2</text>
-          <text class="d-sub" x="188" y="98" text-anchor="middle">storage</text>
-
-          <rect class="d-node" x="260" y="52" width="112" height="64" rx="9"/>
-          <text class="d-title" x="316" y="80" text-anchor="middle">Bronze</text>
-          <text class="d-sub" x="316" y="98" text-anchor="middle">as ingested</text>
-
-          <rect class="d-node" x="388" y="52" width="112" height="64" rx="9"/>
-          <text class="d-title" x="444" y="80" text-anchor="middle">Silver</text>
-          <text class="d-sub" x="444" y="98" text-anchor="middle">cleaned</text>
-
-          <rect class="d-node d-node--accent" x="516" y="52" width="112" height="64" rx="9"/>
-          <text class="d-title" x="572" y="80" text-anchor="middle">Gold</text>
-          <text class="d-sub" x="572" y="98" text-anchor="middle">star schema</text>
-
-          <rect class="d-node" x="644" y="52" width="112" height="64" rx="9"/>
-          <text class="d-title" x="700" y="80" text-anchor="middle">Synapse</text>
-          <text class="d-sub" x="700" y="98" text-anchor="middle">views for BI</text>
-
-          <path class="d-arrow" d="M117 84 H130" marker-end="url(#arrow-w)"/>
-          <path class="d-arrow" d="M245 84 H258" marker-end="url(#arrow-w)"/>
-          <path class="d-arrow" d="M373 84 H386" marker-end="url(#arrow-w)"/>
-          <path class="d-arrow" d="M501 84 H514" marker-end="url(#arrow-w)"/>
-          <path class="d-arrow" d="M629 84 H642" marker-end="url(#arrow-w)"/>
+          <rect class="d-band" x="252" y="34" width="384" height="104" rx="10"/>
+          <text class="d-band-label" x="254" y="26">MEDALLION LAYERS</text>
+          <rect class="d-node" x="4" y="54" width="112" height="64" rx="9"/>
+          <text class="d-title" x="60" y="82" text-anchor="middle">Source</text>
+          <text class="d-sub" x="60" y="100" text-anchor="middle">raw files</text>
+          <rect class="d-node" x="132" y="54" width="112" height="64" rx="9"/>
+          <text class="d-title" x="188" y="82" text-anchor="middle">ADLS Gen2</text>
+          <text class="d-sub" x="188" y="100" text-anchor="middle">storage</text>
+          <rect class="d-node" x="260" y="54" width="112" height="64" rx="9"/>
+          <text class="d-title" x="316" y="82" text-anchor="middle">Bronze</text>
+          <text class="d-sub" x="316" y="100" text-anchor="middle">as ingested</text>
+          <rect class="d-node" x="388" y="54" width="112" height="64" rx="9"/>
+          <text class="d-title" x="444" y="82" text-anchor="middle">Silver</text>
+          <text class="d-sub" x="444" y="100" text-anchor="middle">cleaned</text>
+          <rect x="516" y="54" width="112" height="64" rx="9" fill="none" stroke="var(--acid)" stroke-width="2.2" opacity=".55" filter="url(#gw1)"/>
+          <rect class="d-node d-node--accent" x="516" y="54" width="112" height="64" rx="9"/>
+          <text class="d-title" x="572" y="82" text-anchor="middle">Gold</text>
+          <text class="d-sub" x="572" y="100" text-anchor="middle">star schema</text>
+          <rect class="d-node" x="644" y="54" width="112" height="64" rx="9"/>
+          <text class="d-title" x="700" y="82" text-anchor="middle">Synapse</text>
+          <text class="d-sub" x="700" y="100" text-anchor="middle">views for BI</text>
+          <path class="d-arrow" d="M117 86 H130" marker-end="url(#ar1)"/>
+          <path class="d-arrow" d="M245 86 H258" marker-end="url(#ar1)"/>
+          <path class="d-arrow" d="M373 86 H386" marker-end="url(#ar1)"/>
+          <path class="d-arrow" d="M501 86 H514" marker-end="url(#ar1)"/>
+          <path class="d-arrow" d="M629 86 H642" marker-end="url(#ar1)"/>
         </svg>
 
-        <!-- Tall layout, shown under 700px -->
-        <svg class="diagram--tall" viewBox="0 0 300 440" role="img"
-             aria-labelledby="diag-title-tall diag-desc-tall">
-          <title id="diag-title-tall">Retail platform architecture</title>
-          <desc id="diag-desc-tall">Source files flow into ADLS Gen2, then down through the Bronze, Silver and Gold medallion layers, and out to Synapse views for reporting.</desc>
+        <svg class="diagram--tall" viewBox="0 0 300 448" role="img" aria-labelledby="dg1tt dg1dd">
+          <title id="dg1tt">Retail platform architecture</title>
+          <desc id="dg1dd">Source files flow into ADLS Gen2, then down through the Bronze, Silver and Gold medallion layers, and out to Synapse views for reporting.</desc>
           <defs>
-            <marker id="arrow-t" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            <marker id="ar1t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#7d7d79"/>
             </marker>
+            <filter id="gw1t" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-
-          <rect class="d-band" x="40" y="168" width="220" height="156" rx="10"/>
-
+          <rect class="d-band" x="40" y="172" width="220" height="152" rx="10"/>
           <rect class="d-node" x="50" y="8" width="200" height="50" rx="9"/>
           <text class="d-title" x="150" y="31" text-anchor="middle">Source</text>
           <text class="d-sub" x="150" y="48" text-anchor="middle">raw files</text>
-
           <rect class="d-node" x="50" y="84" width="200" height="50" rx="9"/>
           <text class="d-title" x="150" y="107" text-anchor="middle">ADLS Gen2</text>
           <text class="d-sub" x="150" y="124" text-anchor="middle">storage</text>
-
-          <rect class="d-node" x="50" y="180" width="200" height="44" rx="9"/>
-          <text class="d-title" x="150" y="200" text-anchor="middle">Bronze</text>
-          <text class="d-sub" x="150" y="216" text-anchor="middle">as ingested</text>
-
+          <rect class="d-node" x="50" y="184" width="200" height="44" rx="9"/>
+          <text class="d-title" x="150" y="204" text-anchor="middle">Bronze</text>
+          <text class="d-sub" x="150" y="220" text-anchor="middle">as ingested</text>
           <rect class="d-node" x="50" y="240" width="200" height="44" rx="9"/>
           <text class="d-title" x="150" y="260" text-anchor="middle">Silver</text>
           <text class="d-sub" x="150" y="276" text-anchor="middle">cleaned</text>
-
-          <rect class="d-node d-node--accent" x="50" y="300" width="200" height="44" rx="9"/>
-          <text class="d-title" x="150" y="320" text-anchor="middle">Gold</text>
-          <text class="d-sub" x="150" y="336" text-anchor="middle">star schema</text>
-
-          <rect class="d-node" x="50" y="368" width="200" height="50" rx="9"/>
-          <text class="d-title" x="150" y="391" text-anchor="middle">Synapse</text>
-          <text class="d-sub" x="150" y="408" text-anchor="middle">views for BI</text>
-
-          <path class="d-arrow" d="M150 59 V82" marker-end="url(#arrow-t)"/>
-          <path class="d-arrow" d="M150 135 V162" marker-end="url(#arrow-t)"/>
-          <path class="d-arrow" d="M150 225 V238" marker-end="url(#arrow-t)"/>
-          <path class="d-arrow" d="M150 285 V298" marker-end="url(#arrow-t)"/>
-          <path class="d-arrow" d="M150 345 V366" marker-end="url(#arrow-t)"/>
+          <rect x="50" y="296" width="200" height="44" rx="9" fill="none" stroke="var(--acid)" stroke-width="2.2" opacity=".55" filter="url(#gw1t)"/>
+          <rect class="d-node d-node--accent" x="50" y="296" width="200" height="44" rx="9"/>
+          <text class="d-title" x="150" y="316" text-anchor="middle">Gold</text>
+          <text class="d-sub" x="150" y="332" text-anchor="middle">star schema</text>
+          <rect class="d-node" x="50" y="376" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="399" text-anchor="middle">Synapse</text>
+          <text class="d-sub" x="150" y="416" text-anchor="middle">views for BI</text>
+          <path class="d-arrow" d="M150 59 V82" marker-end="url(#ar1t)"/>
+          <path class="d-arrow" d="M150 135 V166" marker-end="url(#ar1t)"/>
+          <path class="d-arrow" d="M150 229 V238" marker-end="url(#ar1t)"/>
+          <path class="d-arrow" d="M150 285 V294" marker-end="url(#ar1t)"/>
+          <path class="d-arrow" d="M150 341 V374" marker-end="url(#ar1t)"/>
         </svg>
 
         <figcaption>
@@ -162,9 +169,9 @@
     </div>
   </section>
 
-  <section aria-labelledby="role-heading">
+  <section class="section" aria-labelledby="role-heading">
     <div class="wrap">
-      <h2 id="role-heading">My part: the Gold layer</h2>
+      <h2 id="role-heading">My part: the Gold layer<span class="dot">.</span></h2>
       <div class="prose">
         <p>
           I was Member 5 on a team of six, with one deliverable: the layer the
@@ -223,88 +230,82 @@
         </li>
       </ul>
 
-      <figure class="diagram">
-        <svg class="diagram--wide" viewBox="0 0 764 400" role="img"
-             aria-labelledby="star-title-wide star-desc-wide">
-          <title id="star-title-wide">Gold star schema</title>
-          <desc id="star-desc-wide">Fact sales at the centre, joined to four dimensions: date, product, customer and store. The fact grain is one row per order item.</desc>
+      <figure class="diagram reveal">
+        <svg class="diagram--wide" viewBox="0 0 764 400" role="img" aria-labelledby="st1t st1d">
+          <title id="st1t">Gold star schema</title>
+          <desc id="st1d">Fact sales at the centre, joined to four dimensions: date, product, customer and store. The fact grain is one row per order item.</desc>
           <defs>
-            <marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#7d7d79"/>
             </marker>
+            <filter id="gw2" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="6" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-
+          <rect x="282" y="140" width="200" height="120" rx="10" fill="none" stroke="var(--acid)" stroke-width="2.2" opacity=".55" filter="url(#gw2)"/>
           <rect class="d-node d-node--accent" x="282" y="140" width="200" height="120" rx="10"/>
           <text class="d-title" x="382" y="166" text-anchor="middle">fact_sales</text>
           <text class="d-key" x="382" y="188" text-anchor="middle">sales_key · PK</text>
           <text class="d-col" x="382" y="208" text-anchor="middle">date · product · customer · store</text>
           <text class="d-col" x="382" y="226" text-anchor="middle">sales_amount · freight_value</text>
           <text class="d-col" x="382" y="244" text-anchor="middle">one row per order item</text>
-
           <rect class="d-node" x="282" y="16" width="200" height="82" rx="10"/>
           <text class="d-title" x="382" y="42" text-anchor="middle">dim_date</text>
           <text class="d-key" x="382" y="62" text-anchor="middle">date_key · PK</text>
           <text class="d-col" x="382" y="80" text-anchor="middle">year · quarter · month · weekday</text>
-
           <rect class="d-node" x="20" y="150" width="200" height="100" rx="10"/>
           <text class="d-title" x="120" y="176" text-anchor="middle">dim_product</text>
           <text class="d-key" x="120" y="196" text-anchor="middle">product_key · PK</text>
           <text class="d-col" x="120" y="214" text-anchor="middle">category</text>
           <text class="d-col" x="120" y="232" text-anchor="middle">weight · dimensions</text>
-
           <rect class="d-node" x="544" y="150" width="200" height="100" rx="10"/>
           <text class="d-title" x="644" y="176" text-anchor="middle">dim_customer</text>
           <text class="d-key" x="644" y="196" text-anchor="middle">customer_key · PK</text>
           <text class="d-col" x="644" y="214" text-anchor="middle">customer_unique_id</text>
           <text class="d-col" x="644" y="232" text-anchor="middle">city · state · zip prefix</text>
-
           <rect class="d-node" x="282" y="302" width="200" height="82" rx="10"/>
           <text class="d-title" x="382" y="328" text-anchor="middle">dim_store</text>
           <text class="d-key" x="382" y="348" text-anchor="middle">store_key · PK</text>
           <text class="d-col" x="382" y="366" text-anchor="middle">seller_id · city · state</text>
-
-          <path class="d-arrow" d="M382 138 V100" marker-end="url(#arrow-s)"/>
-          <path class="d-arrow" d="M280 200 H222" marker-end="url(#arrow-s)"/>
-          <path class="d-arrow" d="M484 200 H542" marker-end="url(#arrow-s)"/>
-          <path class="d-arrow" d="M382 262 V300" marker-end="url(#arrow-s)"/>
+          <path class="d-arrow" d="M382 138 V100" marker-end="url(#ar2)"/>
+          <path class="d-arrow" d="M280 200 H222" marker-end="url(#ar2)"/>
+          <path class="d-arrow" d="M484 200 H542" marker-end="url(#ar2)"/>
+          <path class="d-arrow" d="M382 262 V300" marker-end="url(#ar2)"/>
         </svg>
 
-        <svg class="diagram--tall" viewBox="0 0 300 452" role="img"
-             aria-labelledby="star-title-tall star-desc-tall">
-          <title id="star-title-tall">Gold star schema</title>
-          <desc id="star-desc-tall">Fact sales joined to four dimensions: date, product, customer and store. The fact grain is one row per order item.</desc>
+        <svg class="diagram--tall" viewBox="0 0 300 452" role="img" aria-labelledby="st1tt st1dd">
+          <title id="st1tt">Gold star schema</title>
+          <desc id="st1dd">Fact sales joined to four dimensions: date, product, customer and store. The fact grain is one row per order item.</desc>
           <defs>
-            <marker id="arrow-st" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            <marker id="ar2t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#7d7d79"/>
             </marker>
+            <filter id="gw2t" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="6" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-
+          <rect x="60" y="8" width="216" height="72" rx="10" fill="none" stroke="var(--acid)" stroke-width="2.2" opacity=".55" filter="url(#gw2t)"/>
           <rect class="d-node d-node--accent" x="60" y="8" width="216" height="72" rx="10"/>
           <text class="d-title" x="168" y="32" text-anchor="middle">fact_sales</text>
           <text class="d-key" x="168" y="52" text-anchor="middle">sales_key · PK</text>
           <text class="d-col" x="168" y="70" text-anchor="middle">one row per order item</text>
-
           <path class="d-arrow" d="M40 44 H58"/>
           <path class="d-arrow" d="M40 44 V390"/>
-          <path class="d-arrow" d="M40 126 H58" marker-end="url(#arrow-st)"/>
-          <path class="d-arrow" d="M40 214 H58" marker-end="url(#arrow-st)"/>
-          <path class="d-arrow" d="M40 302 H58" marker-end="url(#arrow-st)"/>
-          <path class="d-arrow" d="M40 390 H58" marker-end="url(#arrow-st)"/>
-
+          <path class="d-arrow" d="M40 126 H58" marker-end="url(#ar2t)"/>
+          <path class="d-arrow" d="M40 214 H58" marker-end="url(#ar2t)"/>
+          <path class="d-arrow" d="M40 302 H58" marker-end="url(#ar2t)"/>
+          <path class="d-arrow" d="M40 390 H58" marker-end="url(#ar2t)"/>
           <rect class="d-node" x="60" y="100" width="216" height="52" rx="9"/>
           <text class="d-title" x="168" y="122" text-anchor="middle">dim_date</text>
           <text class="d-col" x="168" y="140" text-anchor="middle">date_key · year · month</text>
-
           <rect class="d-node" x="60" y="188" width="216" height="52" rx="9"/>
           <text class="d-title" x="168" y="210" text-anchor="middle">dim_product</text>
           <text class="d-col" x="168" y="228" text-anchor="middle">product_key · category</text>
-
           <rect class="d-node" x="60" y="276" width="216" height="52" rx="9"/>
           <text class="d-title" x="168" y="298" text-anchor="middle">dim_customer</text>
           <text class="d-col" x="168" y="316" text-anchor="middle">customer_key · unique id</text>
-
           <rect class="d-node" x="60" y="364" width="216" height="52" rx="9"/>
           <text class="d-title" x="168" y="386" text-anchor="middle">dim_store</text>
           <text class="d-col" x="168" y="404" text-anchor="middle">store_key · seller_id</text>
@@ -319,38 +320,20 @@
     </div>
   </section>
 
-  <section aria-labelledby="numbers-heading">
+  <section class="section" aria-labelledby="numbers-heading">
     <div class="wrap">
-      <h2 id="numbers-heading">The numbers</h2>
+      <h2 id="numbers-heading">The numbers<span class="dot">.</span></h2>
       <p class="prose">
         Every figure below comes from the run records in the repository, not from a
         plan.
       </p>
       <dl class="facts">
-        <div class="fact">
-          <dt>fact_sales rows</dt>
-          <dd>112,108</dd>
-        </div>
-        <div class="fact">
-          <dt>Orphan keys</dt>
-          <dd>Zero</dd>
-        </div>
-        <div class="fact">
-          <dt>Revenue reconciled</dt>
-          <dd>R$&nbsp;13,496,408.43</dd>
-        </div>
-        <div class="fact">
-          <dt>Freight reconciled</dt>
-          <dd>R$&nbsp;2,241,259.09</dd>
-        </div>
-        <div class="fact">
-          <dt>Reconciliation checks</dt>
-          <dd>21, all passing</dd>
-        </div>
-        <div class="fact">
-          <dt>Rows read from source</dt>
-          <dd>451,535, none rejected</dd>
-        </div>
+        <div class="fact"><dt>fact_sales rows</dt><dd>112,108</dd></div>
+        <div class="fact"><dt>Orphan keys</dt><dd>Zero</dd></div>
+        <div class="fact"><dt>Revenue reconciled</dt><dd>R$&nbsp;13,496,408.43</dd></div>
+        <div class="fact"><dt>Freight reconciled</dt><dd>R$&nbsp;2,241,259.09</dd></div>
+        <div class="fact"><dt>Reconciliation checks</dt><dd>21, all passing</dd></div>
+        <div class="fact"><dt>Rows read from source</dt><dd>451,535, none rejected</dd></div>
       </dl>
       <div class="prose" style="margin-top:26px">
         <p>
@@ -363,9 +346,9 @@
     </div>
   </section>
 
-  <section aria-labelledby="runs-heading">
+  <section class="section" aria-labelledby="runs-heading">
     <div class="wrap">
-      <h2 id="runs-heading">How it runs</h2>
+      <h2 id="runs-heading">How it runs<span class="dot">.</span></h2>
       <dl class="deflist">
         <div>
           <dt>Orchestration</dt>
@@ -432,20 +415,61 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="next-heading">
+    <div class="wrap">
+      <h2 id="next-heading">Next project<span class="dot">.</span></h2>
+      <div class="grid-3 reveal">
+        <a class="linkcard" href="project-daily-pipeline.html">
+          <span class="t">Daily pipeline</span>
+          <span class="d">A small pipeline that runs itself every night.</span>
+        </a>
+        <a class="linkcard" href="project-student-performance.html">
+          <span class="t">Student performance</span>
+          <span class="d">A training exercise from earlier on.</span>
+        </a>
+        <a class="linkcard" href="index.html#projects">
+          <span class="t">All projects</span>
+          <span class="d">Back to the list.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+  <div class="wrap foot-inner">
+    <span class="sig">Abdullah</span>
+    <span>Tanta, Egypt · Junior Data Engineer</span>
     <nav class="foot-nav" aria-label="Footer">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="about.html">About page</a>
+      <a href="contact.html">Contact page</a>
       <a href="#main">Back to top</a>
     </nav>
   </div>
 </footer>
 
+<script>
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  items.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight) { el.classList.add('in'); }
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>

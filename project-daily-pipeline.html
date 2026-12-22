@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Weather Data Pipeline — Abdullah Mohamed Taha</title>
 <meta name="description" content="A scheduled batch data pipeline on GitHub Actions: raw API responses, a typed silver layer, a small star schema, and 14 data quality checks that fail the run.">
+<meta name="theme-color" content="#090909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,16 +17,20 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">AT</span>
+      <span class="name">Abdullah Mohamed Taha</span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html" aria-current="page">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="btn btn--sm btn--acid nav-cta" href="index.html#contact">Let's talk</a>
   </div>
 </header>
 
@@ -29,20 +38,30 @@
 
   <div class="wrap">
     <div class="page-head">
-      <a class="backlink" href="projects.html">All projects</a>
+      <a class="backlink" href="index.html#projects">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>
+        All projects
+      </a>
       <p class="eyebrow">Solo project</p>
-      <h1>Daily Weather Data Pipeline</h1>
+      <p class="script" style="font-size:clamp(24px,3.4vw,34px);margin:0 0 2px">it runs itself every night</p>
+      <h1>Daily Weather Data Pipeline<span style="color:var(--acid)">.</span></h1>
       <p class="lead">
         A small batch pipeline that runs itself every night. It fetches the
         weather, keeps the raw response, models it as a star schema, and refuses
         to publish the batch if the data does not pass its checks.
       </p>
+      <dl class="facts">
+        <div class="fact"><dt>Schedule</dt><dd>Daily, 03:20 UTC</dd></div>
+        <div class="fact"><dt>Quality checks</dt><dd>14 per run</dd></div>
+        <div class="fact"><dt>Recorded runs</dt><dd>13, latest successful</dd></div>
+        <div class="fact"><dt>Dependencies</dt><dd>Standard library only</dd></div>
+      </dl>
     </div>
   </div>
 
-  <section class="first" aria-labelledby="what-heading">
+  <section class="section" aria-labelledby="what-heading">
     <div class="wrap">
-      <h2 id="what-heading">What it is</h2>
+      <h2 id="what-heading">What it is<span class="dot">.</span></h2>
       <div class="prose">
         <p>
           Every night at 03:20 UTC a GitHub Actions job starts. It calls the
@@ -60,89 +79,81 @@
         </p>
       </div>
 
-      <figure class="diagram">
-        <svg class="diagram--wide" viewBox="0 0 764 150" role="img"
-             aria-labelledby="dp-title-wide dp-desc-wide">
-          <title id="dp-title-wide">Daily pipeline flow</title>
-          <desc id="dp-desc-wide">The Open-Meteo API feeds a bronze layer of raw JSON, which becomes typed silver rows, then a gold star schema, then passes a fourteen-check quality gate, and is committed only if every check passes.</desc>
+      <figure class="diagram reveal">
+        <svg class="diagram--wide" viewBox="0 0 764 158" role="img" aria-labelledby="dp1t dp1d">
+          <title id="dp1t">Daily pipeline flow</title>
+          <desc id="dp1d">The Open-Meteo API feeds a bronze layer of raw JSON, which becomes typed silver rows, then a gold star schema, then passes a fourteen-check quality gate, and is committed only if every check passes.</desc>
           <defs>
-            <marker id="dp-arrow-w" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            <marker id="dar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#7d7d79"/>
             </marker>
+            <filter id="dgw1" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-
-          <rect class="d-node" x="4" y="52" width="108" height="64" rx="9"/>
-          <text class="d-title" x="58" y="80" text-anchor="middle">Source API</text>
-          <text class="d-sub" x="58" y="98" text-anchor="middle">Open-Meteo</text>
-
-          <rect class="d-node" x="128" y="52" width="108" height="64" rx="9"/>
-          <text class="d-title" x="182" y="80" text-anchor="middle">Bronze</text>
-          <text class="d-sub" x="182" y="98" text-anchor="middle">raw JSON</text>
-
-          <rect class="d-node" x="252" y="52" width="108" height="64" rx="9"/>
-          <text class="d-title" x="306" y="80" text-anchor="middle">Silver</text>
-          <text class="d-sub" x="306" y="98" text-anchor="middle">typed rows</text>
-
-          <rect class="d-node" x="376" y="52" width="108" height="64" rx="9"/>
-          <text class="d-title" x="430" y="80" text-anchor="middle">Gold</text>
-          <text class="d-sub" x="430" y="98" text-anchor="middle">star schema</text>
-
-          <rect class="d-node d-node--accent" x="500" y="52" width="108" height="64" rx="9"/>
-          <text class="d-title" x="554" y="80" text-anchor="middle">Gate</text>
-          <text class="d-sub" x="554" y="98" text-anchor="middle">14 checks</text>
-
-          <rect class="d-node" x="624" y="52" width="108" height="64" rx="9"/>
-          <text class="d-title" x="678" y="80" text-anchor="middle">Commit</text>
-          <text class="d-sub" x="678" y="98" text-anchor="middle">if all pass</text>
-
-          <path class="d-arrow" d="M114 84 H126" marker-end="url(#dp-arrow-w)"/>
-          <path class="d-arrow" d="M238 84 H250" marker-end="url(#dp-arrow-w)"/>
-          <path class="d-arrow" d="M362 84 H374" marker-end="url(#dp-arrow-w)"/>
-          <path class="d-arrow" d="M486 84 H498" marker-end="url(#dp-arrow-w)"/>
-          <path class="d-arrow" d="M610 84 H622" marker-end="url(#dp-arrow-w)"/>
+          <rect class="d-node" x="4" y="54" width="108" height="64" rx="9"/>
+          <text class="d-title" x="58" y="82" text-anchor="middle">Source API</text>
+          <text class="d-sub" x="58" y="100" text-anchor="middle">Open-Meteo</text>
+          <rect class="d-node" x="128" y="54" width="108" height="64" rx="9"/>
+          <text class="d-title" x="182" y="82" text-anchor="middle">Bronze</text>
+          <text class="d-sub" x="182" y="100" text-anchor="middle">raw JSON</text>
+          <rect class="d-node" x="252" y="54" width="108" height="64" rx="9"/>
+          <text class="d-title" x="306" y="82" text-anchor="middle">Silver</text>
+          <text class="d-sub" x="306" y="100" text-anchor="middle">typed rows</text>
+          <rect class="d-node" x="376" y="54" width="108" height="64" rx="9"/>
+          <text class="d-title" x="430" y="82" text-anchor="middle">Gold</text>
+          <text class="d-sub" x="430" y="100" text-anchor="middle">star schema</text>
+          <rect x="500" y="54" width="108" height="64" rx="9" fill="none" stroke="var(--acid)" stroke-width="2.2" opacity=".55" filter="url(#dgw1)"/>
+          <rect class="d-node d-node--accent" x="500" y="54" width="108" height="64" rx="9"/>
+          <text class="d-title" x="554" y="82" text-anchor="middle">Gate</text>
+          <text class="d-sub" x="554" y="100" text-anchor="middle">14 checks</text>
+          <rect class="d-node" x="624" y="54" width="108" height="64" rx="9"/>
+          <text class="d-title" x="678" y="82" text-anchor="middle">Commit</text>
+          <text class="d-sub" x="678" y="100" text-anchor="middle">if all pass</text>
+          <path class="d-arrow" d="M114 86 H126" marker-end="url(#dar1)"/>
+          <path class="d-arrow" d="M238 86 H250" marker-end="url(#dar1)"/>
+          <path class="d-arrow" d="M362 86 H374" marker-end="url(#dar1)"/>
+          <path class="d-arrow" d="M486 86 H498" marker-end="url(#dar1)"/>
+          <path class="d-arrow" d="M610 86 H622" marker-end="url(#dar1)"/>
         </svg>
 
-        <svg class="diagram--tall" viewBox="0 0 300 452" role="img"
-             aria-labelledby="dp-title-tall dp-desc-tall">
-          <title id="dp-title-tall">Daily pipeline flow</title>
-          <desc id="dp-desc-tall">The Open-Meteo API feeds a bronze layer of raw JSON, which becomes typed silver rows, then a gold star schema, then passes a fourteen-check quality gate, and is committed only if every check passes.</desc>
+        <svg class="diagram--tall" viewBox="0 0 300 452" role="img" aria-labelledby="dp1tt dp1dd">
+          <title id="dp1tt">Daily pipeline flow</title>
+          <desc id="dp1dd">The Open-Meteo API feeds a bronze layer of raw JSON, which becomes typed silver rows, then a gold star schema, then passes a fourteen-check quality gate, and is committed only if every check passes.</desc>
           <defs>
-            <marker id="dp-arrow-t" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            <marker id="dar1t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#7d7d79"/>
             </marker>
+            <filter id="dgw1t" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-
           <rect class="d-node" x="50" y="8" width="200" height="50" rx="9"/>
           <text class="d-title" x="150" y="31" text-anchor="middle">Source API</text>
           <text class="d-sub" x="150" y="48" text-anchor="middle">Open-Meteo</text>
-
           <rect class="d-node" x="50" y="82" width="200" height="50" rx="9"/>
           <text class="d-title" x="150" y="105" text-anchor="middle">Bronze</text>
           <text class="d-sub" x="150" y="122" text-anchor="middle">raw JSON</text>
-
           <rect class="d-node" x="50" y="156" width="200" height="50" rx="9"/>
           <text class="d-title" x="150" y="179" text-anchor="middle">Silver</text>
           <text class="d-sub" x="150" y="196" text-anchor="middle">typed rows</text>
-
           <rect class="d-node" x="50" y="230" width="200" height="50" rx="9"/>
           <text class="d-title" x="150" y="253" text-anchor="middle">Gold</text>
           <text class="d-sub" x="150" y="270" text-anchor="middle">star schema</text>
-
+          <rect x="50" y="304" width="200" height="50" rx="9" fill="none" stroke="var(--acid)" stroke-width="2.2" opacity=".55" filter="url(#dgw1t)"/>
           <rect class="d-node d-node--accent" x="50" y="304" width="200" height="50" rx="9"/>
           <text class="d-title" x="150" y="327" text-anchor="middle">Gate</text>
           <text class="d-sub" x="150" y="344" text-anchor="middle">14 checks</text>
-
           <rect class="d-node" x="50" y="378" width="200" height="50" rx="9"/>
           <text class="d-title" x="150" y="401" text-anchor="middle">Commit</text>
           <text class="d-sub" x="150" y="418" text-anchor="middle">if all pass</text>
-
-          <path class="d-arrow" d="M150 59 V80" marker-end="url(#dp-arrow-t)"/>
-          <path class="d-arrow" d="M150 133 V154" marker-end="url(#dp-arrow-t)"/>
-          <path class="d-arrow" d="M150 207 V228" marker-end="url(#dp-arrow-t)"/>
-          <path class="d-arrow" d="M150 281 V302" marker-end="url(#dp-arrow-t)"/>
-          <path class="d-arrow" d="M150 355 V376" marker-end="url(#dp-arrow-t)"/>
+          <path class="d-arrow" d="M150 59 V80" marker-end="url(#dar1t)"/>
+          <path class="d-arrow" d="M150 133 V154" marker-end="url(#dar1t)"/>
+          <path class="d-arrow" d="M150 207 V228" marker-end="url(#dar1t)"/>
+          <path class="d-arrow" d="M150 281 V302" marker-end="url(#dar1t)"/>
+          <path class="d-arrow" d="M150 355 V376" marker-end="url(#dar1t)"/>
         </svg>
 
         <figcaption>
@@ -151,12 +162,29 @@
           check has passed.
         </figcaption>
       </figure>
+
+      <div class="runpanel reveal" aria-label="The steps a run goes through">
+        <div class="runpanel-head">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          the shape of one run
+        </div>
+        <ol>
+          <li><span class="st seq"></span><span class="cm"><b>fetch</b> · Open-Meteo, last 7 days plus today, two cities</span></li>
+          <li><span class="st seq"></span><span class="cm"><b>land</b> · response body written unmodified to a dated partition</span></li>
+          <li><span class="st seq"></span><span class="cm"><b>flatten</b> · nested arrays to one typed row per city per day</span></li>
+          <li><span class="st seq"></span><span class="cm"><b>dedupe</b> · keep the newest run for each date and city</span></li>
+          <li><span class="st seq"></span><span class="cm"><b>model</b> · fact_daily_weather + dim_date + dim_location</span></li>
+          <li><span class="st ok"></span><span class="cm">14 quality checks</span></li>
+          <li><span class="st seq"></span><span class="cm"><b>commit</b> · only if every check above passed</span></li>
+        </ol>
+        <div class="runpanel-foot">any failed check exits non-zero, and the commit step never runs</div>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="layers-heading">
+  <section class="section" aria-labelledby="layers-heading">
     <div class="wrap">
-      <h2 id="layers-heading">How each layer works</h2>
+      <h2 id="layers-heading">How each layer works<span class="dot">.</span></h2>
       <dl class="deflist">
         <div>
           <dt>Bronze keeps what arrived</dt>
@@ -203,26 +231,14 @@
     </div>
   </section>
 
-  <section aria-labelledby="numbers-heading">
+  <section class="section" aria-labelledby="shows-heading">
     <div class="wrap">
-      <h2 id="numbers-heading">What it shows</h2>
+      <h2 id="shows-heading">What it shows<span class="dot">.</span></h2>
       <dl class="facts">
-        <div class="fact">
-          <dt>Schedule</dt>
-          <dd>Daily, 03:20 UTC</dd>
-        </div>
-        <div class="fact">
-          <dt>Quality checks</dt>
-          <dd>14 per run</dd>
-        </div>
-        <div class="fact">
-          <dt>Recorded runs</dt>
-          <dd>13, latest successful</dd>
-        </div>
-        <div class="fact">
-          <dt>Dependencies</dt>
-          <dd>Standard library only</dd>
-        </div>
+        <div class="fact"><dt>Schedule</dt><dd>Daily, 03:20 UTC</dd></div>
+        <div class="fact"><dt>Quality checks</dt><dd>14 per run</dd></div>
+        <div class="fact"><dt>Recorded runs</dt><dd>13, latest successful</dd></div>
+        <div class="fact"><dt>Dependencies</dt><dd>Standard library only</dd></div>
       </dl>
       <div class="prose" style="margin-top:26px">
         <p>
@@ -283,20 +299,61 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="next-heading">
+    <div class="wrap">
+      <h2 id="next-heading">Next project<span class="dot">.</span></h2>
+      <div class="grid-3 reveal">
+        <a class="linkcard" href="project-retail-platform.html">
+          <span class="t">Retail platform</span>
+          <span class="d">The Gold layer, the star schema and the reconciliation suite.</span>
+        </a>
+        <a class="linkcard" href="project-student-performance.html">
+          <span class="t">Student performance</span>
+          <span class="d">A training exercise from earlier on.</span>
+        </a>
+        <a class="linkcard" href="index.html#projects">
+          <span class="t">All projects</span>
+          <span class="d">Back to the list.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+  <div class="wrap foot-inner">
+    <span class="sig">Abdullah</span>
+    <span>Tanta, Egypt · Junior Data Engineer</span>
     <nav class="foot-nav" aria-label="Footer">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="about.html">About page</a>
+      <a href="contact.html">Contact page</a>
       <a href="#main">Back to top</a>
     </nav>
   </div>
 </footer>
 
+<script>
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  items.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight) { el.classList.add('in'); }
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>

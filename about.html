@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Abdullah Mohamed Taha</title>
 <meta name="description" content="About Abdullah Mohamed Taha: data engineering trainee at DEPI, Business Administration student at Tanta University, and the tools he works with.">
+<meta name="theme-color" content="#090909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,16 +17,20 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">AT</span>
+      <span class="name">Abdullah Mohamed Taha</span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="btn btn--sm btn--acid nav-cta" href="index.html#contact">Let's talk</a>
   </div>
 </header>
 
@@ -30,7 +39,8 @@
   <div class="wrap">
     <div class="page-head">
       <p class="eyebrow">About</p>
-      <h1>Abdullah Mohamed Taha</h1>
+      <p class="script" style="font-size:clamp(22px,3vw,30px);margin:0 0 4px">who is writing this</p>
+      <h1>Abdullah Mohamed Taha<span style="color:var(--acid)">.</span></h1>
       <p class="lead">
         Junior data engineer in Tanta, Egypt. I build pipelines on Azure and I
         spend most of my time on the part that decides whether anyone can trust
@@ -39,9 +49,9 @@
     </div>
   </div>
 
-  <section class="first" aria-labelledby="story-heading">
+  <section class="section" aria-labelledby="story-heading">
     <div class="wrap">
-      <h2 id="story-heading">What I do</h2>
+      <h2 id="story-heading">What I do<span class="dot">.</span></h2>
       <div class="prose">
         <p>
           I am a data engineering trainee at the Digital Egypt Pioneers Initiative
@@ -68,10 +78,10 @@
     </div>
   </section>
 
-  <section id="skills" aria-labelledby="skills-heading">
+  <section class="section" id="skills" aria-labelledby="skills-heading">
     <div class="wrap">
-      <h2 id="skills-heading">Skills</h2>
-      <div class="skills">
+      <h2 id="skills-heading">Skills<span class="dot">.</span></h2>
+      <div class="skills reveal">
         <div class="skill-group">
           <h3>Languages and tools</h3>
           <ul class="tags">
@@ -107,9 +117,9 @@
     </div>
   </section>
 
-  <section id="education" aria-labelledby="education-heading">
+  <section class="section" id="education" aria-labelledby="education-heading">
     <div class="wrap">
-      <h2 id="education-heading">Education</h2>
+      <h2 id="education-heading">Education<span class="dot">.</span></h2>
       <div class="edu">
         <div class="edu-row">
           <h3>Bachelor of Business Administration</h3>
@@ -130,19 +140,60 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="next-heading">
+    <div class="wrap">
+      <h2 id="next-heading">See the work<span class="dot">.</span></h2>
+      <div class="grid-3 reveal">
+        <a class="linkcard" href="project-retail-platform.html">
+          <span class="t">Retail platform</span>
+          <span class="d">The Gold layer, the star schema and the reconciliation suite.</span>
+        </a>
+        <a class="linkcard" href="project-daily-pipeline.html">
+          <span class="t">Daily pipeline</span>
+          <span class="d">A small pipeline that runs itself every night.</span>
+        </a>
+        <a class="linkcard" href="contact.html">
+          <span class="t">Contact</span>
+          <span class="d">Email, phone, LinkedIn and GitHub.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+  <div class="wrap foot-inner">
+    <span class="sig">Abdullah</span>
+    <span>Tanta, Egypt · Junior Data Engineer</span>
     <nav class="foot-nav" aria-label="Footer">
       <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
+      <a href="index.html#projects">Projects</a>
       <a href="contact.html">Contact</a>
       <a href="#main">Back to top</a>
     </nav>
   </div>
 </footer>
 
+<script>
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  items.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight) { el.classList.add('in'); }
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>

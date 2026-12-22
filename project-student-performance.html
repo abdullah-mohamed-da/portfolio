@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-Based Student Performance Prediction — Abdullah Mohamed Taha</title>
 <meta name="description" content="A training project by Abdullah Mohamed Taha: exploring student performance data in Python and applying basic machine-learning concepts.">
+<meta name="theme-color" content="#090909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,16 +17,20 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">AT</span>
+      <span class="name">Abdullah Mohamed Taha</span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html" aria-current="page">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="btn btn--sm btn--acid nav-cta" href="index.html#contact">Let's talk</a>
   </div>
 </header>
 
@@ -29,9 +38,13 @@
 
   <div class="wrap">
     <div class="page-head">
-      <a class="backlink" href="projects.html">All projects</a>
+      <a class="backlink" href="index.html#projects">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>
+        All projects
+      </a>
       <p class="eyebrow">Training project</p>
-      <h1>AI-Based Student Performance Prediction</h1>
+      <p class="script" style="font-size:clamp(24px,3.4vw,34px);margin:0 0 2px">the order is the lesson</p>
+      <h1>AI-Based Student Performance Prediction<span style="color:var(--acid)">.</span></h1>
       <p class="lead">
         A training exercise from earlier on: taking a dataset about student
         performance and working through it in Python, end to end.
@@ -39,9 +52,9 @@
     </div>
   </div>
 
-  <section class="first" aria-labelledby="what-heading">
+  <section class="section" aria-labelledby="what-heading">
     <div class="wrap">
-      <h2 id="what-heading">What it was</h2>
+      <h2 id="what-heading">What it was<span class="dot">.</span></h2>
       <div class="prose">
         <p>
           The task was to explore student performance data, understand what was in
@@ -73,6 +86,44 @@
         </div>
       </dl>
 
+      <figure class="diagram reveal">
+        <svg viewBox="0 0 764 220" role="img" aria-labelledby="sp1t sp1d">
+          <title id="sp1t">The order of the work</title>
+          <desc id="sp1d">Three steps in sequence: explore the data, prepare it, then model it. The first two carry most of the effort.</desc>
+          <defs>
+            <marker id="sar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#7d7d79"/>
+            </marker>
+            <filter id="sgw" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <rect class="d-node" x="24" y="66" width="196" height="88" rx="10"/>
+          <text class="d-title" x="122" y="100" text-anchor="middle">01 · Explore</text>
+          <text class="d-sub" x="122" y="122" text-anchor="middle">what is actually in the data</text>
+          <text class="d-sub" x="122" y="138" text-anchor="middle">before anything else</text>
+
+          <rect class="d-node" x="284" y="66" width="196" height="88" rx="10"/>
+          <text class="d-title" x="382" y="100" text-anchor="middle">02 · Prepare</text>
+          <text class="d-sub" x="382" y="122" text-anchor="middle">clean, cast, handle gaps</text>
+          <text class="d-sub" x="382" y="138" text-anchor="middle">and decide what is a feature</text>
+
+          <rect x="544" y="66" width="196" height="88" rx="10" fill="none" stroke="var(--acid)" stroke-width="2.2" opacity=".55" filter="url(#sgw)"/>
+          <rect class="d-node d-node--accent" x="544" y="66" width="196" height="88" rx="10"/>
+          <text class="d-title" x="642" y="100" text-anchor="middle">03 · Model</text>
+          <text class="d-sub" x="642" y="122" text-anchor="middle">basic machine-learning</text>
+          <text class="d-sub" x="642" y="138" text-anchor="middle">concepts, then read the result</text>
+
+          <path class="d-arrow" d="M222 110 H280" marker-end="url(#sar)"/>
+          <path class="d-arrow" d="M482 110 H540" marker-end="url(#sar)"/>
+        </svg>
+        <figcaption>
+          The sequence the exercise was about. The model is the last and smallest
+          part of it.
+        </figcaption>
+      </figure>
+
       <ul class="stack-list">
         <li>Python</li>
         <li>Data processing</li>
@@ -89,20 +140,61 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="next-heading">
+    <div class="wrap">
+      <h2 id="next-heading">Back to the work<span class="dot">.</span></h2>
+      <div class="grid-3 reveal">
+        <a class="linkcard" href="project-retail-platform.html">
+          <span class="t">Retail platform</span>
+          <span class="d">The Gold layer, the star schema and the reconciliation suite.</span>
+        </a>
+        <a class="linkcard" href="project-daily-pipeline.html">
+          <span class="t">Daily pipeline</span>
+          <span class="d">A small pipeline that runs itself every night.</span>
+        </a>
+        <a class="linkcard" href="index.html#projects">
+          <span class="t">All projects</span>
+          <span class="d">Back to the list.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+  <div class="wrap foot-inner">
+    <span class="sig">Abdullah</span>
+    <span>Tanta, Egypt · Junior Data Engineer</span>
     <nav class="foot-nav" aria-label="Footer">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="about.html">About page</a>
+      <a href="contact.html">Contact page</a>
       <a href="#main">Back to top</a>
     </nav>
   </div>
 </footer>
 
+<script>
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  items.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight) { el.classList.add('in'); }
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>

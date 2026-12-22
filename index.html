@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdullah Mohamed Taha — Junior Data Engineer</title>
 <meta name="description" content="Abdullah Mohamed Taha, Junior Data Engineer in Tanta, Egypt. Data engineering trainee who built the Gold layer of a team retail data platform on Azure.">
+<meta name="theme-color" content="#090909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,148 +17,470 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">AT</span>
+      <span class="name">Abdullah Mohamed Taha</span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#top" data-spy="top" aria-current="page">Home</a></li>
+        <li><a href="#projects" data-spy="projects">Projects</a></li>
+        <li><a href="#about" data-spy="about">About</a></li>
+        <li><a href="#contact" data-spy="contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="btn btn--sm btn--acid nav-cta" href="#contact">Let's talk</a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero first" aria-labelledby="hero-heading">
+  <section class="hero" id="top">
     <div class="wrap">
-      <div class="hero-top">
+      <div class="hero-grid">
         <div>
-          <p class="eyebrow">Tanta, Egypt</p>
-          <h1 id="hero-heading">Abdullah Mohamed Taha</h1>
-          <p class="role">Junior Data Engineer</p>
-          <p class="pitch">
+          <p class="hero-script script" aria-hidden="true">junior data engineer</p>
+          <h1>
+            <span class="line metal">Abdullah</span>
+            <span class="line line-sm metal">Mohamed Taha<span class="acid">.</span></span>
+          </h1>
+          <p class="hero-sub">
             I build data pipelines on Azure, and I care most about the part
-            where the numbers have to match.
+            where the numbers have to match. <b>Tanta, Egypt.</b>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--acid" href="#projects">
+              View projects
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+            </a>
+            <a class="btn" href="#contact">
+              Get in touch
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M13 3H5.5M13 3v7.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <figure class="portrait">
+          <span class="tick tl" aria-hidden="true"></span>
+          <span class="tick br" aria-hidden="true"></span>
+          <img src="avatar.jpg" width="268" height="268" alt="Portrait of Abdullah Mohamed Taha">
+        </figure>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Fact rows</dt><dd>112,108</dd></div>
+        <div><dt>Orphan keys</dt><dd>Zero</dd></div>
+        <div><dt>Reconciliation checks</dt><dd>21</dd></div>
+        <div><dt>Revenue reconciled</dt><dd>R$&nbsp;13,496,408<span class="u">.43</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="projects" aria-labelledby="projects-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="script" aria-hidden="true">Selected</span>
+          <h2 id="projects-heading">Projects<span class="dot">.</span></h2>
+        </div>
+        <a class="aside" href="https://github.com/abdullah-mohamed-da" rel="noopener">
+          GitHub profile
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M13 3H5.5M13 3v7.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="showcase">
+      <div class="carousel" id="carousel" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Projects">
+        <div class="track" id="track">
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <div class="slide-card">
+              <div class="slide-art">
+                <svg viewBox="0 0 420 236" width="420" height="236" role="img" aria-labelledby="s1t s1d">
+                  <title id="s1t">Gold star schema</title>
+                  <desc id="s1d">A fact table joined to four dimensions: date, product, customer and store.</desc>
+                  <g stroke="#ffffff" stroke-opacity=".2"><path d="M210 118V54M210 118V182M210 118H122M210 118H298"/></g>
+                  <rect x="164" y="16" width="92" height="30" rx="6" fill="#0e0f0e" stroke="#ffffff" stroke-opacity=".2"/>
+                  <text x="210" y="35" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-size="10">dim_date</text>
+                  <rect x="164" y="190" width="92" height="30" rx="6" fill="#0e0f0e" stroke="#ffffff" stroke-opacity=".2"/>
+                  <text x="210" y="209" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-size="10">dim_store</text>
+                  <rect x="26" y="103" width="92" height="30" rx="6" fill="#0e0f0e" stroke="#ffffff" stroke-opacity=".2"/>
+                  <text x="72" y="122" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-size="10">dim_product</text>
+                  <rect x="302" y="103" width="92" height="30" rx="6" fill="#0e0f0e" stroke="#ffffff" stroke-opacity=".2"/>
+                  <text x="348" y="122" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-size="10">dim_customer</text>
+                  <rect x="152" y="88" width="116" height="60" rx="8" fill="var(--acid)" fill-opacity=".08" stroke="var(--acid)"/>
+                  <text x="210" y="112" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-size="11" font-weight="600">fact_sales</text>
+                  <text x="210" y="130" text-anchor="middle" fill="var(--acid)" font-family="ui-monospace,monospace" font-size="8.5">112,108 rows</text>
+                </svg>
+              </div>
+              <span class="slide-meta">Team project, DEPI <span class="yr">· 2026</span></span>
+              <h3>Retail Data Platform</h3>
+              <p>Bronze to Silver to Gold on Azure Synapse. I owned the Gold layer: the star schema, the build and the 21-check reconciliation suite.</p>
+              <a class="slide-arw" href="project-retail-platform.html" aria-label="Open Retail Data Platform">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M13 3H5.5M13 3v7.5"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+            <div class="slide-card">
+              <div class="slide-art">
+                <svg viewBox="0 0 420 236" width="420" height="236" role="img" aria-labelledby="s2t s2d">
+                  <title id="s2t">Daily pipeline flow</title>
+                  <desc id="s2d">A vertical flow from the API through bronze, silver and gold to a fourteen-check gate and a commit step.</desc>
+                  <g font-family="Poppins,sans-serif" font-size="10">
+                    <rect x="130" y="12" width="160" height="30" rx="6" fill="#0e0f0e" stroke="#ffffff" stroke-opacity=".2"/>
+                    <text x="210" y="31" text-anchor="middle" fill="#fff">Open-Meteo API</text>
+                    <rect x="130" y="58" width="160" height="30" rx="6" fill="#0e0f0e" stroke="#ffffff" stroke-opacity=".2"/>
+                    <text x="210" y="77" text-anchor="middle" fill="#fff">Bronze · raw JSON</text>
+                    <rect x="130" y="104" width="160" height="30" rx="6" fill="#0e0f0e" stroke="#ffffff" stroke-opacity=".2"/>
+                    <text x="210" y="123" text-anchor="middle" fill="#fff">Silver · typed rows</text>
+                    <rect x="130" y="150" width="160" height="30" rx="6" fill="#0e0f0e" stroke="#ffffff" stroke-opacity=".2"/>
+                    <text x="210" y="169" text-anchor="middle" fill="#fff">Gold · star schema</text>
+                    <rect x="130" y="196" width="160" height="30" rx="6" fill="var(--acid)" fill-opacity=".08" stroke="var(--acid)"/>
+                    <text x="210" y="215" text-anchor="middle" fill="var(--acid)" font-size="9.5">gate · 14 checks · commit</text>
+                  </g>
+                  <g stroke="#ffffff" stroke-opacity=".24"><path d="M210 42v14M210 88v14M210 134v14M210 180v14"/></g>
+                </svg>
+              </div>
+              <span class="slide-meta">Solo project <span class="yr">· 2026</span></span>
+              <h3>Daily Weather Pipeline</h3>
+              <p>A batch pipeline that runs itself every night on GitHub Actions and refuses to publish a batch that fails any of its 14 checks.</p>
+              <a class="slide-arw" href="project-daily-pipeline.html" aria-label="Open Daily Weather Pipeline">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M13 3H5.5M13 3v7.5"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+            <div class="slide-card">
+              <div class="slide-art">
+                <svg viewBox="0 0 420 236" width="420" height="236" role="img" aria-labelledby="s3t s3d">
+                  <title id="s3t">Abstract tile</title>
+                  <desc id="s3d">A geometric tile of concentric arcs on a grid. This training project has no public repository or screenshot.</desc>
+                  <rect width="420" height="236" fill="#0a0b0a"/>
+                  <g stroke="#ffffff" stroke-opacity=".07"><path d="M0 59h420M0 118h420M0 177h420M105 0v236M210 0v236M315 0v236"/></g>
+                  <g fill="none" stroke="var(--acid)">
+                    <circle cx="210" cy="118" r="26" stroke-opacity=".6"/>
+                    <circle cx="210" cy="118" r="48" stroke-opacity=".36"/>
+                    <circle cx="210" cy="118" r="70" stroke-opacity=".22"/>
+                    <circle cx="210" cy="118" r="92" stroke-opacity=".13"/>
+                  </g>
+                  <rect x="188" y="96" width="44" height="44" rx="5" fill="var(--acid)" fill-opacity=".08" stroke="var(--acid)" stroke-opacity=".7"/>
+                </svg>
+              </div>
+              <span class="slide-meta">Training project <span class="yr">· earlier</span></span>
+              <h3>Student Performance Prediction</h3>
+              <p>Exploring student performance data in Python, preparing it, and applying basic machine-learning concepts to it.</p>
+              <a class="slide-arw" href="project-student-performance.html" aria-label="Open Student Performance Prediction">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M13 3H5.5M13 3v7.5"/></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="carousel-bar">
+          <span class="hint">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M4.5 5.5 2 8l2.5 2.5M11.5 5.5 14 8l-2.5 2.5"/></svg>
+            Drag to explore
+          </span>
+          <div class="car-ctrl">
+            <button class="car-btn" id="prev" type="button" aria-label="Previous project">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>
+            </button>
+            <div class="car-prog" id="prog" role="tablist" aria-label="Choose project"></div>
+            <button class="car-btn" id="next" type="button" aria-label="Next project">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
+            </button>
+          </div>
+          <span class="car-count"><b id="cur">01</b> / <span id="tot">03</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="script" aria-hidden="true">A little</span>
+          <h2 id="about-heading">About me<span class="dot">.</span></h2>
+        </div>
+        <a class="aside" href="about.html">
+          Read the full page
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M13 3H5.5M13 3v7.5"/></svg>
+        </a>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="prose">
+          <p>
+            I am a data engineering trainee at the Digital Egypt Pioneers
+            Initiative (DEPI), where I worked on a team retail data platform on
+            Azure from June to December 2026. I owned the Gold layer: the
+            dimensional model, the Silver to Gold PySpark build, and the
+            reconciliation suite that validates every Gold table against the
+            source before hand-off.
+          </p>
+          <p>
+            Most of my work is about correctness. The Gold build adds an Unknown
+            member to every dimension so a fact row can never be lost, keys the
+            customer dimension on <code>customer_unique_id</code> rather than the
+            per-order id, and excludes cancelled orders from the fact so revenue
+            means completed sales. Every one of those choices is written down as a
+            decision record, so the numbers stay reproducible.
+          </p>
+          <p>
+            I am a Business Administration student at Tanta University, graduating
+            in 2027, and I am looking for a junior data engineering role. My
+            strongest ground is the <strong>Azure and Spark stack</strong>,
+            together with data quality and reconciliation.
           </p>
         </div>
 
-        <!-- Portrait. To go back to initials, delete this <img> and uncomment the
-             <div class="avatar avatar--initials"> line below it. -->
-        <img class="avatar" src="avatar.jpg" width="132" height="132"
-             alt="Portrait of Abdullah Mohamed Taha">
-        <!--
-        <div class="avatar avatar--initials" aria-hidden="true">AT</div>
-        -->
-      </div>
-
-      <ul class="contact-list">
-        <li>
-          <a href="mailto:abdullah.mohamed.taha99@gmail.com">
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
-              <rect x="1.5" y="3" width="13" height="10" rx="1.6"/>
-              <path d="M2.2 4.2 8 8.6l5.8-4.4"/>
-            </svg>
-            <span class="txt">abdullah.mohamed.taha99@gmail.com</span>
-          </a>
-        </li>
-        <li>
-          <a href="tel:+201000881122">
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
-              <path d="M5.2 2.3 6.6 5 5.3 6.4a8.4 8.4 0 0 0 4.3 4.3L11 9.4l2.7 1.4v2.1c0 .6-.5 1.1-1.1 1A12 12 0 0 1 2.1 3.4c-.1-.6.4-1.1 1-1.1z"/>
-            </svg>
-            <span class="txt">+20 100 088 1122</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://linkedin.com/in/abdullah-mohamed-data" rel="noopener">
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-              <path d="M3.4 5.6h2.1v8.1H3.4zM4.45 2.1a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM7.1 5.6h2v1.1a2.3 2.3 0 0 1 2-1.2c2 0 2.4 1.3 2.4 3v5.2h-2.1V9.2c0-1-.2-1.7-1.2-1.7s-1.4.7-1.4 1.7v4.5H7.1z"/>
-            </svg>
-            <span class="txt">linkedin.com/in/abdullah-mohamed-data</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/abdullah-mohamed-da" rel="noopener">
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-              <path d="M8 1.2a6.9 6.9 0 0 0-2.2 13.4c.35.07.48-.15.48-.33v-1.3c-1.9.4-2.3-.9-2.3-.9-.32-.8-.78-1.02-.78-1.02-.63-.43.05-.42.05-.42.7.05 1.07.72 1.07.72.62 1.06 1.63.76 2.03.58.06-.45.24-.76.44-.93-1.52-.17-3.12-.76-3.12-3.38 0-.75.27-1.36.7-1.84-.07-.17-.3-.87.07-1.82 0 0 .57-.18 1.87.7a6.5 6.5 0 0 1 3.4 0c1.3-.88 1.87-.7 1.87-.7.37.95.14 1.65.07 1.82.44.48.7 1.09.7 1.84 0 2.63-1.6 3.2-3.13 3.37.25.21.47.63.47 1.27v1.88c0 .18.13.4.48.33A6.9 6.9 0 0 0 8 1.2z"/>
-            </svg>
-            <span class="txt">github.com/abdullah-mohamed-da</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="featured-heading">
-    <div class="wrap">
-      <h2 id="featured-heading">Headline project</h2>
-
-      <a class="project project--featured" href="project-retail-platform.html">
-        <div class="project-head">
-          <h3>Retail Data Platform — Azure Medallion Architecture</h3>
-          <span class="meta">Team project, DEPI</span>
+        <div>
+          <div class="skill-group" style="margin-bottom:14px">
+            <h3>Azure and Spark</h3>
+            <ul class="tags">
+              <li>Azure Synapse Analytics</li>
+              <li>Apache Spark</li>
+              <li>PySpark</li>
+              <li>Delta Lake</li>
+              <li>ADLS Gen2</li>
+            </ul>
+          </div>
+          <div class="skill-group" style="margin-bottom:14px">
+            <h3>Data engineering</h3>
+            <ul class="tags">
+              <li>Dimensional Modeling</li>
+              <li>Star Schema</li>
+              <li>SCD Type 2</li>
+              <li>Data Quality and Reconciliation</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Languages and tools</h3>
+            <ul class="tags">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>Git</li>
+              <li>GitHub Actions</li>
+            </ul>
+          </div>
+          <p class="edu" style="margin-top:22px">
+            <strong style="display:block;color:#fff;font-family:var(--font-display);font-size:15px">Bachelor of Business Administration</strong>
+            <span style="font-size:13.5px;color:var(--muted)">Tanta University — Faculty of Commerce · 2023 – 2027 (expected)</span>
+          </p>
         </div>
-        <p>
-          An end-to-end Bronze to Silver to Gold pipeline on Azure Synapse and
-          ADLS Gen2, built by a team of six. I owned the Gold layer: the star
-          schema, the Silver to Gold PySpark build, and the reconciliation suite
-          that proves the published tables still match the source.
-        </p>
-        <dl class="facts">
-          <div class="fact">
-            <dt>Fact rows</dt>
-            <dd>112,108</dd>
-          </div>
-          <div class="fact">
-            <dt>Orphan keys</dt>
-            <dd>Zero</dd>
-          </div>
-          <div class="fact">
-            <dt>Revenue reconciled</dt>
-            <dd>R$&nbsp;13,496,408.43</dd>
-          </div>
-        </dl>
-        <span class="more">Read the full project</span>
-      </a>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="onward-heading">
+  <section class="sec" id="contact" aria-labelledby="contact-heading">
     <div class="wrap">
-      <h2 id="onward-heading">Where to go next</h2>
-      <div class="onward">
-        <a href="about.html">
-          <span class="t">About</span>
-          <span class="d">Where I study, what I work on, and the tools I use.</span>
-        </a>
-        <a href="projects.html">
-          <span class="t">Projects</span>
-          <span class="d">All three projects, each with its own page.</span>
-        </a>
-        <a href="contact.html">
-          <span class="t">Contact</span>
-          <span class="d">Email, phone, LinkedIn and GitHub.</span>
+      <div class="sec-head reveal">
+        <div>
+          <span class="script" aria-hidden="true">Say hello</span>
+          <h2 id="contact-heading">Let's talk<span class="dot">.</span></h2>
+        </div>
+        <a class="aside" href="contact.html">
+          Full contact page
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M13 3H5.5M13 3v7.5"/></svg>
         </a>
       </div>
+
+      <p class="lead" style="margin-bottom:26px">
+        Open to junior data engineering roles and internships. Email is the
+        quickest way to reach me.
+      </p>
+
+      <div class="contact-row reveal">
+        <a class="contact-card" href="mailto:abdullah.mohamed.taha99@gmail.com">
+          <span class="label">Email</span>
+          <span class="value">abdullah.mohamed.taha99@gmail.com</span>
+        </a>
+        <a class="contact-card" href="tel:+201000881122">
+          <span class="label">Phone</span>
+          <span class="value">+20 100 088 1122</span>
+        </a>
+        <a class="contact-card" href="https://linkedin.com/in/abdullah-mohamed-data" rel="noopener">
+          <span class="label">LinkedIn</span>
+          <span class="value">linkedin.com/in/abdullah-mohamed-data</span>
+        </a>
+        <a class="contact-card" href="https://github.com/abdullah-mohamed-da" rel="noopener">
+          <span class="label">GitHub</span>
+          <span class="value">github.com/abdullah-mohamed-da</span>
+        </a>
+      </div>
+
+      <p class="lead" style="margin-top:28px;font-size:15px">
+        I am based in Tanta, Egypt, and I work in Arabic and English.
+      </p>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+  <div class="wrap foot-inner">
+    <span class="sig">Abdullah</span>
+    <span>Tanta, Egypt · Junior Data Engineer</span>
     <nav class="foot-nav" aria-label="Footer">
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-      <a href="#main">Back to top</a>
+      <a href="#projects">Projects</a>
+      <a href="about.html">About page</a>
+      <a href="contact.html">Contact page</a>
+      <a href="#top">Back to top</a>
     </nav>
   </div>
 </footer>
 
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- reveal on scroll ---- */
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduce) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- showcase carousel (with edge peeks) ---- */
+  var car   = document.getElementById('carousel');
+  var track = document.getElementById('track');
+  var prev  = document.getElementById('prev');
+  var next  = document.getElementById('next');
+  var prog  = document.getElementById('prog');
+  var curEl = document.getElementById('cur');
+  var totEl = document.getElementById('tot');
+  if (!car || !track) return;
+
+  var real = Array.prototype.slice.call(track.children);
+  var n = real.length;
+
+  /* one clone at each end so the first and last card still show a neighbour */
+  function clone(node){
+    var c = node.cloneNode(true);
+    c.classList.add('is-clone');
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a').forEach(function(a){ a.tabIndex = -1; });
+    return c;
+  }
+  track.appendChild(clone(real[0]));
+  track.insertBefore(clone(real[n - 1]), track.firstChild);
+
+  var nodes = Array.prototype.slice.call(track.children);
+  var pos = 1, offset = 0, dragging = false, startX = 0, startOffset = 0, moved = 0;
+
+  totEl.textContent = ('0' + n).slice(-2);
+
+  for (var i = 0; i < n; i++) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', 'Project ' + (i + 1));
+    b.setAttribute('data-i', i);
+    prog.appendChild(b);
+  }
+  var dots = Array.prototype.slice.call(prog.children);
+
+  function step(){
+    if (nodes.length < 2) return 0;
+    return nodes[1].getBoundingClientRect().left - nodes[0].getBoundingClientRect().left;
+  }
+  function centre(p){
+    var cw = car.clientWidth;
+    var w  = nodes[1].getBoundingClientRect().width;
+    return (cw - w) / 2 - p * step();
+  }
+  function render(animated){
+    track.style.transition = (animated === false || reduce) ? 'none' : '';
+    track.style.transform = 'translate3d(' + offset + 'px,0,0)';
+    nodes.forEach(function(s, i){
+      s.classList.toggle('is-active', i === pos);
+      s.classList.toggle('is-far', Math.abs(i - pos) > 1);
+    });
+    dots.forEach(function(d, i){
+      d.setAttribute('aria-current', i === pos - 1 ? 'true' : 'false');
+    });
+    curEl.textContent = ('0' + pos).slice(-2);
+    prev.disabled = pos === 1;
+    next.disabled = pos === n;
+  }
+  function go(p, animated){
+    pos = Math.max(1, Math.min(n, p));
+    offset = centre(pos);
+    render(animated);
+  }
+
+  car.addEventListener('pointerdown', function(e){
+    if (e.target.closest('a')) return;
+    dragging = true; moved = 0;
+    startX = e.clientX; startOffset = offset;
+    car.classList.add('is-dragging');
+    if (car.setPointerCapture) { try { car.setPointerCapture(e.pointerId); } catch (err) {} }
+  });
+  car.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    moved = e.clientX - startX;
+    offset = startOffset + moved;
+    track.style.transition = 'none';
+    track.style.transform = 'translate3d(' + offset + 'px,0,0)';
+  });
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    car.classList.remove('is-dragging');
+    if (Math.abs(moved) > 36) { go(pos + (moved < 0 ? 1 : -1)); }
+    else { go(pos); }
+  }
+  car.addEventListener('pointerup', endDrag);
+  car.addEventListener('pointercancel', endDrag);
+
+  prev.addEventListener('click', function(){ go(pos - 1); });
+  next.addEventListener('click', function(){ go(pos + 1); });
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){ go(parseInt(d.getAttribute('data-i'), 10) + 1); });
+  });
+  car.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(pos + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); go(pos - 1); }
+  });
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ go(pos, false); }, 120);
+  });
+  go(1, false);
+
+  /* ---- scroll spy for the nav dot ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[data-spy]'));
+  var secs  = links.map(function(a){ return document.querySelector('#' + a.dataset.spy); });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        links.forEach(function(a){
+          if (a.dataset.spy === id) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    secs.forEach(function(s){ if (s) spy.observe(s); });
+  }
+})();
+</script>
 </body>
 </html>
