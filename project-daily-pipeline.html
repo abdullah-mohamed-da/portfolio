@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Weather Data Pipeline — Abdullah Mohamed Taha</title>
+<meta name="description" content="A scheduled batch data pipeline on GitHub Actions: raw API responses, a typed silver layer, a small star schema, and 14 data quality checks that fail the run.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap">
+    <div class="page-head">
+      <a class="backlink" href="projects.html">All projects</a>
+      <p class="eyebrow">Solo project</p>
+      <h1>Daily Weather Data Pipeline</h1>
+      <p class="lead">
+        A small batch pipeline that runs itself every night. It fetches the
+        weather, keeps the raw response, models it as a star schema, and refuses
+        to publish the batch if the data does not pass its checks.
+      </p>
+    </div>
+  </div>
+
+  <section class="first" aria-labelledby="what-heading">
+    <div class="wrap">
+      <h2 id="what-heading">What it is</h2>
+      <div class="prose">
+        <p>
+          Every night at 03:20 UTC a GitHub Actions job starts. It calls the
+          Open-Meteo API for Cairo and Alexandria and writes the exact response
+          body into a dated folder. It then reads every folder, flattens the
+          nested JSON into one typed row per city per day, keeps only the newest
+          version of each day, and turns those rows into a fact table plus two
+          dimensions.
+        </p>
+        <p>
+          Fourteen data quality checks then run against the result. If every check
+          passes, the job commits the new partition and the refreshed tables. If
+          one fails, the job exits non-zero and the commit step never runs, so a
+          bad batch is never published.
+        </p>
+      </div>
+
+      <figure class="diagram">
+        <svg class="diagram--wide" viewBox="0 0 764 150" role="img"
+             aria-labelledby="dp-title-wide dp-desc-wide">
+          <title id="dp-title-wide">Daily pipeline flow</title>
+          <desc id="dp-desc-wide">The Open-Meteo API feeds a bronze layer of raw JSON, which becomes typed silver rows, then a gold star schema, then passes a fourteen-check quality gate, and is committed only if every check passes.</desc>
+          <defs>
+            <marker id="dp-arrow-w" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            </marker>
+          </defs>
+
+          <rect class="d-node" x="4" y="52" width="108" height="64" rx="9"/>
+          <text class="d-title" x="58" y="80" text-anchor="middle">Source API</text>
+          <text class="d-sub" x="58" y="98" text-anchor="middle">Open-Meteo</text>
+
+          <rect class="d-node" x="128" y="52" width="108" height="64" rx="9"/>
+          <text class="d-title" x="182" y="80" text-anchor="middle">Bronze</text>
+          <text class="d-sub" x="182" y="98" text-anchor="middle">raw JSON</text>
+
+          <rect class="d-node" x="252" y="52" width="108" height="64" rx="9"/>
+          <text class="d-title" x="306" y="80" text-anchor="middle">Silver</text>
+          <text class="d-sub" x="306" y="98" text-anchor="middle">typed rows</text>
+
+          <rect class="d-node" x="376" y="52" width="108" height="64" rx="9"/>
+          <text class="d-title" x="430" y="80" text-anchor="middle">Gold</text>
+          <text class="d-sub" x="430" y="98" text-anchor="middle">star schema</text>
+
+          <rect class="d-node d-node--accent" x="500" y="52" width="108" height="64" rx="9"/>
+          <text class="d-title" x="554" y="80" text-anchor="middle">Gate</text>
+          <text class="d-sub" x="554" y="98" text-anchor="middle">14 checks</text>
+
+          <rect class="d-node" x="624" y="52" width="108" height="64" rx="9"/>
+          <text class="d-title" x="678" y="80" text-anchor="middle">Commit</text>
+          <text class="d-sub" x="678" y="98" text-anchor="middle">if all pass</text>
+
+          <path class="d-arrow" d="M114 84 H126" marker-end="url(#dp-arrow-w)"/>
+          <path class="d-arrow" d="M238 84 H250" marker-end="url(#dp-arrow-w)"/>
+          <path class="d-arrow" d="M362 84 H374" marker-end="url(#dp-arrow-w)"/>
+          <path class="d-arrow" d="M486 84 H498" marker-end="url(#dp-arrow-w)"/>
+          <path class="d-arrow" d="M610 84 H622" marker-end="url(#dp-arrow-w)"/>
+        </svg>
+
+        <svg class="diagram--tall" viewBox="0 0 300 452" role="img"
+             aria-labelledby="dp-title-tall dp-desc-tall">
+          <title id="dp-title-tall">Daily pipeline flow</title>
+          <desc id="dp-desc-tall">The Open-Meteo API feeds a bronze layer of raw JSON, which becomes typed silver rows, then a gold star schema, then passes a fourteen-check quality gate, and is committed only if every check passes.</desc>
+          <defs>
+            <marker id="dp-arrow-t" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            </marker>
+          </defs>
+
+          <rect class="d-node" x="50" y="8" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="31" text-anchor="middle">Source API</text>
+          <text class="d-sub" x="150" y="48" text-anchor="middle">Open-Meteo</text>
+
+          <rect class="d-node" x="50" y="82" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="105" text-anchor="middle">Bronze</text>
+          <text class="d-sub" x="150" y="122" text-anchor="middle">raw JSON</text>
+
+          <rect class="d-node" x="50" y="156" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="179" text-anchor="middle">Silver</text>
+          <text class="d-sub" x="150" y="196" text-anchor="middle">typed rows</text>
+
+          <rect class="d-node" x="50" y="230" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="253" text-anchor="middle">Gold</text>
+          <text class="d-sub" x="150" y="270" text-anchor="middle">star schema</text>
+
+          <rect class="d-node d-node--accent" x="50" y="304" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="327" text-anchor="middle">Gate</text>
+          <text class="d-sub" x="150" y="344" text-anchor="middle">14 checks</text>
+
+          <rect class="d-node" x="50" y="378" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="401" text-anchor="middle">Commit</text>
+          <text class="d-sub" x="150" y="418" text-anchor="middle">if all pass</text>
+
+          <path class="d-arrow" d="M150 59 V80" marker-end="url(#dp-arrow-t)"/>
+          <path class="d-arrow" d="M150 133 V154" marker-end="url(#dp-arrow-t)"/>
+          <path class="d-arrow" d="M150 207 V228" marker-end="url(#dp-arrow-t)"/>
+          <path class="d-arrow" d="M150 281 V302" marker-end="url(#dp-arrow-t)"/>
+          <path class="d-arrow" d="M150 355 V376" marker-end="url(#dp-arrow-t)"/>
+        </svg>
+
+        <figcaption>
+          The whole run, in the order it happens. The gate sits between the model
+          and the commit on purpose: nothing reaches the repository until every
+          check has passed.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="layers-heading">
+    <div class="wrap">
+      <h2 id="layers-heading">How each layer works</h2>
+      <dl class="deflist">
+        <div>
+          <dt>Bronze keeps what arrived</dt>
+          <dd>
+            The response body is written unmodified to
+            <code>data/bronze/dt=YYYY-MM-DD/location_id=…/response.json</code>.
+            Every later layer can therefore be rebuilt from what the API actually
+            returned, and a schema change or an error page fails at ingestion
+            instead of writing a plausible-looking empty table.
+          </dd>
+        </div>
+        <div>
+          <dt>Silver makes one clean row per city per day</dt>
+          <dd>
+            Each run asks for the last seven days plus today, so the same calendar
+            day appears in up to eight bronze partitions. Silver parses the nested
+            arrays into flat records, casts values with missing or unparseable ones
+            becoming null instead of silently becoming zero, and keeps the row from
+            the most recent run for each date and city.
+          </dd>
+        </div>
+        <div>
+          <dt>Gold is a small star schema</dt>
+          <dd>
+            <code>fact_daily_weather</code> at the grain of one row per date per
+            city, with <code>dim_date</code> and <code>dim_location</code>. Both
+            dimensions carry an Unknown member at key <code>-1</code>, so a fact
+            row can never point at a missing dimension row. Keys are derived from
+            the data rather than being row numbers, so they do not shift as
+            history grows.
+          </dd>
+        </div>
+        <div>
+          <dt>The gate decides whether the batch exists</dt>
+          <dd>
+            Each check returns a result instead of printing a warning, the run
+            prints all of them, and any failure makes the process exit with code
+            1. The workflow stops there. A pytest suite runs the same checks
+            against deliberately broken fixtures, so the gate itself is tested and
+            not just trusted.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="numbers-heading">
+    <div class="wrap">
+      <h2 id="numbers-heading">What it shows</h2>
+      <dl class="facts">
+        <div class="fact">
+          <dt>Schedule</dt>
+          <dd>Daily, 03:20 UTC</dd>
+        </div>
+        <div class="fact">
+          <dt>Quality checks</dt>
+          <dd>14 per run</dd>
+        </div>
+        <div class="fact">
+          <dt>Recorded runs</dt>
+          <dd>13, latest successful</dd>
+        </div>
+        <div class="fact">
+          <dt>Dependencies</dt>
+          <dd>Standard library only</dd>
+        </div>
+      </dl>
+      <div class="prose" style="margin-top:26px">
+        <p>
+          The pipeline is deliberately small, and that is the point: it is a
+          complete vertical slice of the work rather than a large one. Ingestion,
+          a typed layer, a dimensional model, a gate that can stop a release, and
+          a test suite that covers the gate. The same shape applies to a pipeline
+          a hundred times its size.
+        </p>
+      </div>
+
+      <h4>Design decisions worth naming</h4>
+      <ul class="bullets">
+        <li>
+          <strong>No framework.</strong> The whole pipeline is
+          <code>urllib</code>, <code>json</code>, <code>csv</code> and
+          <code>datetime</code>. At this size a framework would hide more than it
+          helped, and anyone can read every line.
+        </li>
+        <li>
+          <strong>CSV instead of Parquet.</strong> The tables are a few hundred
+          rows, so they open in a spreadsheet and diff in a pull request.
+        </li>
+        <li>
+          <strong>Gold is rebuilt from Silver every run, not merged into.</strong>
+          A full rebuild is cheaper than an incremental merge here, and it makes
+          the run idempotent: running it twice produces the same files.
+        </li>
+        <li>
+          <strong>Eight days of overlap per run.</strong> Asking for the last week
+          every time means the pipeline survives a missed day, and gives
+          deduplication something real to do.
+        </li>
+      </ul>
+
+      <div class="note">
+        <p>
+          What it does not do: one API, two cities, and no history of what a
+          value looked like before a forecast was revised. Alerting is the failed
+          run in the Actions tab and nothing more. It is a small pipeline that is
+          honest about being small.
+        </p>
+      </div>
+
+      <ul class="stack-list">
+        <li>Python</li>
+        <li>GitHub Actions</li>
+        <li>Open-Meteo API</li>
+        <li>Star schema</li>
+        <li>Data quality checks</li>
+        <li>pytest</li>
+      </ul>
+
+      <p class="repo">
+        Repository:
+        <a href="https://github.com/abdullah-mohamed-da/daily-data-pipeline" rel="noopener">github.com/abdullah-mohamed-da/daily-data-pipeline</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <a href="#main">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

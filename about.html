@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Abdullah Mohamed Taha</title>
+<meta name="description" content="About Abdullah Mohamed Taha: data engineering trainee at DEPI, Business Administration student at Tanta University, and the tools he works with.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">About</p>
+      <h1>Abdullah Mohamed Taha</h1>
+      <p class="lead">
+        Junior data engineer in Tanta, Egypt. I build pipelines on Azure and I
+        spend most of my time on the part that decides whether anyone can trust
+        the output.
+      </p>
+    </div>
+  </div>
+
+  <section class="first" aria-labelledby="story-heading">
+    <div class="wrap">
+      <h2 id="story-heading">What I do</h2>
+      <div class="prose">
+        <p>
+          I am a data engineering trainee at the Digital Egypt Pioneers Initiative
+          (DEPI), where I worked on a team retail data platform on Azure from
+          June to December 2026. I owned the Gold layer: the dimensional model,
+          the Silver to Gold PySpark build, and the reconciliation suite that
+          validates every Gold table against the source before hand-off.
+        </p>
+        <p>
+          Most of my work is about correctness. The Gold build adds an Unknown
+          member to every dimension so a fact row can never be lost, keys the
+          customer dimension on <code>customer_unique_id</code> rather than the
+          per-order id, and excludes cancelled orders from the fact so revenue
+          means completed sales. Every one of those choices is written down as a
+          decision record, so the numbers stay reproducible.
+        </p>
+        <p>
+          I am a Business Administration student at Tanta University, graduating
+          in 2027, and I am looking for a junior data engineering role. My
+          strongest ground is the <strong>Azure and Spark stack</strong>, together
+          with data quality and reconciliation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-heading">
+    <div class="wrap">
+      <h2 id="skills-heading">Skills</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Languages and tools</h3>
+          <ul class="tags">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Git</li>
+            <li>GitHub Actions</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data engineering</h3>
+          <ul class="tags">
+            <li>ETL</li>
+            <li>Data Warehousing</li>
+            <li>Dimensional Modeling</li>
+            <li>Star Schema</li>
+            <li>SCD Type 2</li>
+            <li>Data Quality and Reconciliation</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Azure and Spark</h3>
+          <ul class="tags">
+            <li>Azure Synapse Analytics</li>
+            <li>Apache Spark</li>
+            <li>PySpark</li>
+            <li>Delta Lake</li>
+            <li>ADLS Gen2</li>
+            <li>Azure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="education-heading">
+    <div class="wrap">
+      <h2 id="education-heading">Education</h2>
+      <div class="edu">
+        <div class="edu-row">
+          <h3>Bachelor of Business Administration</h3>
+          <span class="meta">2023 – 2027 (expected)</span>
+        </div>
+        <p>Tanta University — Faculty of Commerce</p>
+      </div>
+
+      <div class="langs">
+        <h3>Languages</h3>
+        <ul>
+          <li>Arabic</li>
+          <li>English</li>
+          <li>German</li>
+          <li>Japanese</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <a href="#main">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

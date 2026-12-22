@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Data Platform — Abdullah Mohamed Taha</title>
+<meta name="description" content="The Gold layer of an Azure retail data platform: star schema, Silver to Gold PySpark build, and a 21-check reconciliation suite. 112,108 fact rows, zero orphan keys.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap">
+    <div class="page-head">
+      <a class="backlink" href="projects.html">All projects</a>
+      <p class="eyebrow">Team project, DEPI</p>
+      <h1>Retail Data Platform — Azure Medallion Architecture</h1>
+      <p class="lead">
+        An end-to-end data platform on Microsoft Azure, over the Olist Brazilian
+        e-commerce dataset. Six people built it. I owned the Gold layer.
+      </p>
+    </div>
+  </div>
+
+  <section class="first" aria-labelledby="what-heading">
+    <div class="wrap">
+      <h2 id="what-heading">What it is</h2>
+      <div class="prose">
+        <p>
+          Nine source CSV files land in an ADLS Gen2 data lake and move through
+          three medallion zones. <strong>Bronze</strong> keeps the raw files
+          exactly as they arrived. <strong>Silver</strong> is where they are
+          cleaned, typed and conformed, with rejected rows going to a quarantine
+          zone with a reason code instead of being deleted. <strong>Gold</strong>
+          is the star schema that reporting reads from.
+        </p>
+        <p>
+          The processing runs as PySpark notebooks on an Azure Synapse Spark pool,
+          orchestrated by a Synapse pipeline that starts from the Kaggle download
+          and runs every notebook in order. Gold is published to BI through
+          Synapse serverless SQL views, so a Power BI report queries one clean,
+          documented layer rather than raw files.
+        </p>
+      </div>
+
+      <figure class="diagram">
+        <!-- Wide layout, shown from 700px up -->
+        <svg class="diagram--wide" viewBox="0 0 764 150" role="img"
+             aria-labelledby="diag-title-wide diag-desc-wide">
+          <title id="diag-title-wide">Retail platform architecture</title>
+          <desc id="diag-desc-wide">Source files flow into ADLS Gen2, then through the Bronze, Silver and Gold medallion layers, and out to Synapse views for reporting.</desc>
+          <defs>
+            <marker id="arrow-w" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            </marker>
+          </defs>
+
+          <rect class="d-band" x="252" y="32" width="384" height="100" rx="10"/>
+          <text class="d-band-label" x="252" y="24">Medallion layers</text>
+
+          <rect class="d-node" x="4" y="52" width="112" height="64" rx="9"/>
+          <text class="d-title" x="60" y="80" text-anchor="middle">Source</text>
+          <text class="d-sub" x="60" y="98" text-anchor="middle">raw files</text>
+
+          <rect class="d-node" x="132" y="52" width="112" height="64" rx="9"/>
+          <text class="d-title" x="188" y="80" text-anchor="middle">ADLS Gen2</text>
+          <text class="d-sub" x="188" y="98" text-anchor="middle">storage</text>
+
+          <rect class="d-node" x="260" y="52" width="112" height="64" rx="9"/>
+          <text class="d-title" x="316" y="80" text-anchor="middle">Bronze</text>
+          <text class="d-sub" x="316" y="98" text-anchor="middle">as ingested</text>
+
+          <rect class="d-node" x="388" y="52" width="112" height="64" rx="9"/>
+          <text class="d-title" x="444" y="80" text-anchor="middle">Silver</text>
+          <text class="d-sub" x="444" y="98" text-anchor="middle">cleaned</text>
+
+          <rect class="d-node d-node--accent" x="516" y="52" width="112" height="64" rx="9"/>
+          <text class="d-title" x="572" y="80" text-anchor="middle">Gold</text>
+          <text class="d-sub" x="572" y="98" text-anchor="middle">star schema</text>
+
+          <rect class="d-node" x="644" y="52" width="112" height="64" rx="9"/>
+          <text class="d-title" x="700" y="80" text-anchor="middle">Synapse</text>
+          <text class="d-sub" x="700" y="98" text-anchor="middle">views for BI</text>
+
+          <path class="d-arrow" d="M117 84 H130" marker-end="url(#arrow-w)"/>
+          <path class="d-arrow" d="M245 84 H258" marker-end="url(#arrow-w)"/>
+          <path class="d-arrow" d="M373 84 H386" marker-end="url(#arrow-w)"/>
+          <path class="d-arrow" d="M501 84 H514" marker-end="url(#arrow-w)"/>
+          <path class="d-arrow" d="M629 84 H642" marker-end="url(#arrow-w)"/>
+        </svg>
+
+        <!-- Tall layout, shown under 700px -->
+        <svg class="diagram--tall" viewBox="0 0 300 440" role="img"
+             aria-labelledby="diag-title-tall diag-desc-tall">
+          <title id="diag-title-tall">Retail platform architecture</title>
+          <desc id="diag-desc-tall">Source files flow into ADLS Gen2, then down through the Bronze, Silver and Gold medallion layers, and out to Synapse views for reporting.</desc>
+          <defs>
+            <marker id="arrow-t" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            </marker>
+          </defs>
+
+          <rect class="d-band" x="40" y="168" width="220" height="156" rx="10"/>
+
+          <rect class="d-node" x="50" y="8" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="31" text-anchor="middle">Source</text>
+          <text class="d-sub" x="150" y="48" text-anchor="middle">raw files</text>
+
+          <rect class="d-node" x="50" y="84" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="107" text-anchor="middle">ADLS Gen2</text>
+          <text class="d-sub" x="150" y="124" text-anchor="middle">storage</text>
+
+          <rect class="d-node" x="50" y="180" width="200" height="44" rx="9"/>
+          <text class="d-title" x="150" y="200" text-anchor="middle">Bronze</text>
+          <text class="d-sub" x="150" y="216" text-anchor="middle">as ingested</text>
+
+          <rect class="d-node" x="50" y="240" width="200" height="44" rx="9"/>
+          <text class="d-title" x="150" y="260" text-anchor="middle">Silver</text>
+          <text class="d-sub" x="150" y="276" text-anchor="middle">cleaned</text>
+
+          <rect class="d-node d-node--accent" x="50" y="300" width="200" height="44" rx="9"/>
+          <text class="d-title" x="150" y="320" text-anchor="middle">Gold</text>
+          <text class="d-sub" x="150" y="336" text-anchor="middle">star schema</text>
+
+          <rect class="d-node" x="50" y="368" width="200" height="50" rx="9"/>
+          <text class="d-title" x="150" y="391" text-anchor="middle">Synapse</text>
+          <text class="d-sub" x="150" y="408" text-anchor="middle">views for BI</text>
+
+          <path class="d-arrow" d="M150 59 V82" marker-end="url(#arrow-t)"/>
+          <path class="d-arrow" d="M150 135 V162" marker-end="url(#arrow-t)"/>
+          <path class="d-arrow" d="M150 225 V238" marker-end="url(#arrow-t)"/>
+          <path class="d-arrow" d="M150 285 V298" marker-end="url(#arrow-t)"/>
+          <path class="d-arrow" d="M150 345 V366" marker-end="url(#arrow-t)"/>
+        </svg>
+
+        <figcaption>
+          Bronze, Silver and Gold are the medallion layers, built as Parquet and
+          Delta Lake tables on ADLS Gen2. Bronze keeps the raw ingestion, Silver
+          holds the cleaned and conformed tables, and Gold is the dimensional model
+          that reporting queries.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="role-heading">
+    <div class="wrap">
+      <h2 id="role-heading">My part: the Gold layer</h2>
+      <div class="prose">
+        <p>
+          I was Member 5 on a team of six, with one deliverable: the layer the
+          reporting reads from, and the proof that it is right. The Silver layer
+          was built by the processing team; my work started from their conformed
+          tables and ended at a published star schema.
+        </p>
+      </div>
+
+      <ul class="bullets">
+        <li>
+          <strong>Designed the star schema.</strong> One fact table,
+          <code>fact_sales</code>, at the grain of a single order item, with four
+          dimensions: <code>dim_customer</code>, <code>dim_product</code>,
+          <code>dim_date</code> and <code>dim_store</code>. Surrogate keys are a
+          deterministic <code>xxhash64</code> of the natural key, so re-running the
+          same batch reproduces the same keys instead of creating duplicates.
+        </li>
+        <li>
+          <strong>Built the Silver to Gold job in PySpark</strong> on the Synapse
+          Spark pool, writing the five Gold tables as Parquet into
+          <code>03-curated</code>, with a run target that only lets the production
+          batch reach that path.
+        </li>
+        <li>
+          <strong>Gave every dimension an Unknown member</strong> at key
+          <code>-1</code>, and mapped any fact row whose key has no match to it.
+          A fact row can therefore never be dropped, and sales totals still equal
+          the source. On the production batch, zero fact rows point at it.
+        </li>
+        <li>
+          <strong>Keyed the customer dimension on <code>customer_unique_id</code></strong>,
+          the id of the real person across orders, rather than the per-order
+          <code>customer_id</code> that would repeat the same person in several
+          rows.
+        </li>
+        <li>
+          <strong>Excluded cancelled orders from the fact</strong>, so revenue
+          means completed sales. Only <code>canceled</code> is excluded; every
+          other status is a sale, and a delivered-only view is a report filter
+          rather than a build rule.
+        </li>
+        <li>
+          <strong>Measured revenue on item price</strong>, with freight kept as its
+          own column, because Olist has no discount field to net against.
+        </li>
+        <li>
+          <strong>Wrote the reconciliation suite</strong>: 21 checks that run after
+          the build and fail the notebook if any of them fails, so a Gold layer
+          that does not agree with Silver cannot be handed on.
+        </li>
+        <li>
+          <strong>Documented the model</strong> in the dimensional model
+          documentation and a set of architecture decision records, so every
+          choice above has a recorded reason.
+        </li>
+      </ul>
+
+      <figure class="diagram">
+        <svg class="diagram--wide" viewBox="0 0 764 400" role="img"
+             aria-labelledby="star-title-wide star-desc-wide">
+          <title id="star-title-wide">Gold star schema</title>
+          <desc id="star-desc-wide">Fact sales at the centre, joined to four dimensions: date, product, customer and store. The fact grain is one row per order item.</desc>
+          <defs>
+            <marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            </marker>
+          </defs>
+
+          <rect class="d-node d-node--accent" x="282" y="140" width="200" height="120" rx="10"/>
+          <text class="d-title" x="382" y="166" text-anchor="middle">fact_sales</text>
+          <text class="d-key" x="382" y="188" text-anchor="middle">sales_key · PK</text>
+          <text class="d-col" x="382" y="208" text-anchor="middle">date · product · customer · store</text>
+          <text class="d-col" x="382" y="226" text-anchor="middle">sales_amount · freight_value</text>
+          <text class="d-col" x="382" y="244" text-anchor="middle">one row per order item</text>
+
+          <rect class="d-node" x="282" y="16" width="200" height="82" rx="10"/>
+          <text class="d-title" x="382" y="42" text-anchor="middle">dim_date</text>
+          <text class="d-key" x="382" y="62" text-anchor="middle">date_key · PK</text>
+          <text class="d-col" x="382" y="80" text-anchor="middle">year · quarter · month · weekday</text>
+
+          <rect class="d-node" x="20" y="150" width="200" height="100" rx="10"/>
+          <text class="d-title" x="120" y="176" text-anchor="middle">dim_product</text>
+          <text class="d-key" x="120" y="196" text-anchor="middle">product_key · PK</text>
+          <text class="d-col" x="120" y="214" text-anchor="middle">category</text>
+          <text class="d-col" x="120" y="232" text-anchor="middle">weight · dimensions</text>
+
+          <rect class="d-node" x="544" y="150" width="200" height="100" rx="10"/>
+          <text class="d-title" x="644" y="176" text-anchor="middle">dim_customer</text>
+          <text class="d-key" x="644" y="196" text-anchor="middle">customer_key · PK</text>
+          <text class="d-col" x="644" y="214" text-anchor="middle">customer_unique_id</text>
+          <text class="d-col" x="644" y="232" text-anchor="middle">city · state · zip prefix</text>
+
+          <rect class="d-node" x="282" y="302" width="200" height="82" rx="10"/>
+          <text class="d-title" x="382" y="328" text-anchor="middle">dim_store</text>
+          <text class="d-key" x="382" y="348" text-anchor="middle">store_key · PK</text>
+          <text class="d-col" x="382" y="366" text-anchor="middle">seller_id · city · state</text>
+
+          <path class="d-arrow" d="M382 138 V100" marker-end="url(#arrow-s)"/>
+          <path class="d-arrow" d="M280 200 H222" marker-end="url(#arrow-s)"/>
+          <path class="d-arrow" d="M484 200 H542" marker-end="url(#arrow-s)"/>
+          <path class="d-arrow" d="M382 262 V300" marker-end="url(#arrow-s)"/>
+        </svg>
+
+        <svg class="diagram--tall" viewBox="0 0 300 452" role="img"
+             aria-labelledby="star-title-tall star-desc-tall">
+          <title id="star-title-tall">Gold star schema</title>
+          <desc id="star-desc-tall">Fact sales joined to four dimensions: date, product, customer and store. The fact grain is one row per order item.</desc>
+          <defs>
+            <marker id="arrow-st" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#6f7e7b"/>
+            </marker>
+          </defs>
+
+          <rect class="d-node d-node--accent" x="60" y="8" width="216" height="72" rx="10"/>
+          <text class="d-title" x="168" y="32" text-anchor="middle">fact_sales</text>
+          <text class="d-key" x="168" y="52" text-anchor="middle">sales_key · PK</text>
+          <text class="d-col" x="168" y="70" text-anchor="middle">one row per order item</text>
+
+          <path class="d-arrow" d="M40 44 H58"/>
+          <path class="d-arrow" d="M40 44 V390"/>
+          <path class="d-arrow" d="M40 126 H58" marker-end="url(#arrow-st)"/>
+          <path class="d-arrow" d="M40 214 H58" marker-end="url(#arrow-st)"/>
+          <path class="d-arrow" d="M40 302 H58" marker-end="url(#arrow-st)"/>
+          <path class="d-arrow" d="M40 390 H58" marker-end="url(#arrow-st)"/>
+
+          <rect class="d-node" x="60" y="100" width="216" height="52" rx="9"/>
+          <text class="d-title" x="168" y="122" text-anchor="middle">dim_date</text>
+          <text class="d-col" x="168" y="140" text-anchor="middle">date_key · year · month</text>
+
+          <rect class="d-node" x="60" y="188" width="216" height="52" rx="9"/>
+          <text class="d-title" x="168" y="210" text-anchor="middle">dim_product</text>
+          <text class="d-col" x="168" y="228" text-anchor="middle">product_key · category</text>
+
+          <rect class="d-node" x="60" y="276" width="216" height="52" rx="9"/>
+          <text class="d-title" x="168" y="298" text-anchor="middle">dim_customer</text>
+          <text class="d-col" x="168" y="316" text-anchor="middle">customer_key · unique id</text>
+
+          <rect class="d-node" x="60" y="364" width="216" height="52" rx="9"/>
+          <text class="d-title" x="168" y="386" text-anchor="middle">dim_store</text>
+          <text class="d-col" x="168" y="404" text-anchor="middle">store_key · seller_id</text>
+        </svg>
+
+        <figcaption>
+          The Gold star schema. Surrogate keys are an <code>xxhash64</code> of the
+          natural key, and every dimension also carries an Unknown member at key
+          <code>-1</code> so a fact row is never lost.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="numbers-heading">
+    <div class="wrap">
+      <h2 id="numbers-heading">The numbers</h2>
+      <p class="prose">
+        Every figure below comes from the run records in the repository, not from a
+        plan.
+      </p>
+      <dl class="facts">
+        <div class="fact">
+          <dt>fact_sales rows</dt>
+          <dd>112,108</dd>
+        </div>
+        <div class="fact">
+          <dt>Orphan keys</dt>
+          <dd>Zero</dd>
+        </div>
+        <div class="fact">
+          <dt>Revenue reconciled</dt>
+          <dd>R$&nbsp;13,496,408.43</dd>
+        </div>
+        <div class="fact">
+          <dt>Freight reconciled</dt>
+          <dd>R$&nbsp;2,241,259.09</dd>
+        </div>
+        <div class="fact">
+          <dt>Reconciliation checks</dt>
+          <dd>21, all passing</dd>
+        </div>
+        <div class="fact">
+          <dt>Rows read from source</dt>
+          <dd>451,535, none rejected</dd>
+        </div>
+      </dl>
+      <div class="prose" style="margin-top:26px">
+        <p>
+          The fact row count is not a coincidence: Silver holds 112,650 order
+          items, 542 of them belong to the 461 cancelled orders, and the fact keeps
+          the remaining 112,108. That is exactly what the row-count reconciliation
+          check asserts, alongside revenue and freight matching Silver to the cent.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="runs-heading">
+    <div class="wrap">
+      <h2 id="runs-heading">How it runs</h2>
+      <dl class="deflist">
+        <div>
+          <dt>Orchestration</dt>
+          <dd>
+            One Synapse pipeline, <code>pl_retail_end_to_end</code>, which
+            downloads the nine files from Kaggle and then runs every notebook in
+            order. The recorded end-to-end run took 16m29s and all eight activities
+            succeeded.
+          </dd>
+        </div>
+        <div>
+          <dt>Serving</dt>
+          <dd>
+            A Synapse serverless SQL database holds views over the Gold tables in
+            a <code>bi</code> schema. A Power BI report reads those views in
+            Import mode, and its totals were checked against Gold with five SQL
+            queries.
+          </dd>
+        </div>
+        <div>
+          <dt>Continuous integration</dt>
+          <dd>
+            GitHub Actions runs read-only checks on every push: notebooks are
+            valid JSON, scripts compile, no notebook holds a machine-specific
+            path, no secrets are committed, and 55 pytest tests pass across the
+            schema, data quality and ingestion suites.
+          </dd>
+        </div>
+        <div>
+          <dt>Cost control</dt>
+          <dd>
+            The Spark pool auto-pauses after five idle minutes and the dedicated
+            SQL pool stays paused, so the platform bills nothing while nobody is
+            using it.
+          </dd>
+        </div>
+      </dl>
+
+      <ul class="stack-list">
+        <li>PySpark</li>
+        <li>Azure Synapse Analytics</li>
+        <li>ADLS Gen2</li>
+        <li>Delta Lake</li>
+        <li>Apache Spark</li>
+        <li>Star schema</li>
+        <li>SQL</li>
+        <li>GitHub Actions</li>
+      </ul>
+
+      <p class="repo">
+        Repository:
+        <a href="https://github.com/abdullah-mohamed-da/cloud-retail-data" rel="noopener">github.com/abdullah-mohamed-da/cloud-retail-data</a>
+        — my fork of the team repository.
+      </p>
+
+      <div class="note">
+        <p>
+          Production Gold is stored as Parquet. Delta Lake appears in the project
+          as a demonstration on an isolated path: a Delta copy of the fact table
+          with an <code>OPTIMIZE</code> and its history, which left the published
+          tables untouched.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <a href="#main">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

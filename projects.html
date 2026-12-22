@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Abdullah Mohamed Taha</title>
+<meta name="description" content="Data engineering projects by Abdullah Mohamed Taha: an Azure medallion retail platform, a scheduled daily pipeline, and a student performance training project.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Abdullah Mohamed Taha</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Projects</p>
+      <h1>Three projects, in the order they matter</h1>
+      <p class="lead">
+        The first is a team platform where I built the layer the reporting reads
+        from. The second is a small pipeline I run on my own every day. The third
+        is a training exercise from earlier on.
+      </p>
+    </div>
+  </div>
+
+  <section class="first" aria-labelledby="list-heading">
+    <div class="wrap">
+      <h2 id="list-heading">All projects</h2>
+
+      <a class="project project--featured" href="project-retail-platform.html">
+        <div class="project-head">
+          <h3>Retail Data Platform — Azure Medallion Architecture</h3>
+          <span class="meta">Team project, DEPI</span>
+        </div>
+        <p>
+          Bronze to Silver to Gold on Azure Synapse and ADLS Gen2, over the Olist
+          e-commerce dataset. I owned the Gold layer: the star schema, the Silver
+          to Gold PySpark build, and the 21-check reconciliation suite.
+        </p>
+        <dl class="facts">
+          <div class="fact">
+            <dt>Fact rows</dt>
+            <dd>112,108</dd>
+          </div>
+          <div class="fact">
+            <dt>Orphan keys</dt>
+            <dd>Zero</dd>
+          </div>
+          <div class="fact">
+            <dt>Revenue reconciled</dt>
+            <dd>R$&nbsp;13,496,408.43</dd>
+          </div>
+        </dl>
+        <span class="more">Open the project page</span>
+      </a>
+
+      <a class="project" href="project-daily-pipeline.html">
+        <div class="project-head">
+          <h3>Daily Weather Data Pipeline</h3>
+          <span class="meta">Solo project</span>
+        </div>
+        <p>
+          A batch pipeline that runs itself once a day on GitHub Actions: fetch,
+          land the raw response, clean it, model it as a small star schema, and
+          refuse to publish the batch if any data quality check fails.
+        </p>
+        <dl class="facts">
+          <div class="fact">
+            <dt>Schedule</dt>
+            <dd>Daily, 03:20 UTC</dd>
+          </div>
+          <div class="fact">
+            <dt>Quality checks</dt>
+            <dd>14</dd>
+          </div>
+          <div class="fact">
+            <dt>Successful runs</dt>
+            <dd>13 so far</dd>
+          </div>
+        </dl>
+        <span class="more">Open the project page</span>
+      </a>
+
+      <a class="project" href="project-student-performance.html">
+        <div class="project-head">
+          <h3>AI-Based Student Performance Prediction</h3>
+          <span class="meta">Training project</span>
+        </div>
+        <p>
+          A training exercise in Python: exploring student performance data,
+          preparing it, and applying basic machine-learning concepts to it.
+        </p>
+        <span class="more">Open the project page</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Abdullah Mohamed Taha — Tanta, Egypt</span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="#main">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
